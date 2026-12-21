@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statement of Cash Flows Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#718078;--line:#e3ebe6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg)}
+header{background:#fff;padding:20px 7%;border-bottom:1px solid var(--line)}header a{color:var(--green);text-decoration:none;font-weight:bold}
+main{max-width:1050px;margin:40px auto;padding:0 18px}h1{font-size:32px;margin:0 0 10px}.subtitle{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}input,select{width:100%;padding:12px;border:1px solid #d8e3dc;border-radius:8px;font-size:15px;color:var(--dark);background:#fff}
+.hint,.note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:13px 18px;font-size:14px;font-weight:bold;cursor:pointer}.secondary{background:#edf5f0;color:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}h2{font-size:20px;margin:22px 0 12px}
+.method{display:flex;gap:20px;flex-wrap:wrap}.method label{display:flex;align-items:center;gap:8px;font-weight:normal}.method input{width:auto}
+.section{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.results{display:none;margin-top:25px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f2f8f4;padding:15px;border-radius:10px}.metric span{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.metric strong{font-size:18px;color:var(--green);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}th{background:#f5f8f6;color:#52635b}
+.tablewrap{overflow-x:auto}.status{padding:14px;border-radius:9px;background:#f2f8f4;margin-top:15px;font-weight:bold}.status.bad{background:#fff3f1;color:#a83225}.error{color:#b42318;font-size:14px;margin-top:12px}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.grid,.metrics{grid-template-columns:1fr}.panel{padding:17px}h1{font-size:27px}}
+@media print{header,.actions,button{display:none!important}body{background:white}.panel{border:0;padding:0}.results{display:block!important}}
+</style></head><body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<h1>Statement of Cash Flows Calculator</h1>
+<p class="subtitle">Prepare a statement of cash flows using the direct or indirect method. Calculate operating, investing and financing cash flows, then reconcile opening and closing cash and cash equivalents.</p>
+<section class="panel">
+<h2>Choose your method</h2>
+<div class="method">
+<label><input type="radio" name="method" value="indirect" checked onchange="toggleMethod()"> Indirect method</label>
+<label><input type="radio" name="method" value="direct" onchange="toggleMethod()"> Direct method</label>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="field"><label for="opening">Opening cash and cash equivalents (R)</label><input id="opening" type="number" step="0.01" placeholder="e.g. 25000"><div class="hint">Enter a negative amount if the opening position is a net overdraft.</div></div>
+<div class="field"><label for="closing">Closing cash and cash equivalents (R)</label><input id="closing" type="number" step="0.01" placeholder="e.g. 42000"><div class="hint">Used to check the calculated movement in cash.</div></div>
+</div>
+<div id="indirect">
+<div class="section"><h2>Cash flows from operating activities – indirect method</h2>
+<div class="grid">
+<div class="field"><label for="profit">Profit before tax (R)</label><input id="profit" type="number" step="0.01" placeholder="e.g. 80000"></div>
+<div class="field"><label for="depreciation">Add: Depreciation (R)</label><input id="depreciation" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="impairment">Add: Impairment / other non-cash expenses (R)</label><input id="impairment" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="loss">Add: Loss on disposal of non-current assets (R)</label><input id="loss" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="gain">Less: Gain on disposal of non-current assets (R)</label><input id="gain" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="finance">Add: Finance costs (R)</label><input id="finance" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="inventory">Increase / (decrease) in inventory (R)</label><input id="inventory" type="number" step="0.01" value="0"><div class="hint">Enter an increase as positive; a decrease as negative.</div></div>
+<div class="field"><label for="receivables">Increase / (decrease) in trade receivables (R)</label><input id="receivables" type="number" step="0.01" value="0"><div class="hint">Enter an increase as positive; a decrease as negative.</div></div>
+<div class="field"><label for="payables">Increase / (decrease) in trade payables (R)</label><input id="payables" type="number" step="0.01" value="0"><div class="hint">Enter an increase as positive; a decrease as negative.</div></div>
+<div class="field"><label for="interestPaid">Interest paid (R)</label><input id="interestPaid" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="taxPaid">Income tax paid (R)</label><input id="taxPaid" type="number" min="0" step="0.01" value="0"></div>
+</div></div>
+</div>
+<div id="direct" style="display:none">
+<div class="section"><h2>Cash flows from operating activities – direct method</h2>
+<div class="grid">
+<div class="field"><label for="customerReceipts">Cash received from customers (R)</label><input id="customerReceipts" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="otherReceipts">Other operating cash receipts (R)</label><input id="otherReceipts" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="supplierPayments">Cash paid to suppliers (R)</label><input id="supplierPayments" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="employeePayments">Cash paid to employees (R)</label><input id="employeePayments" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="otherPayments">Other operating cash payments (R)</label><input id="otherPayments" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="directInterest">Interest paid (R)</label><input id="directInterest" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="directTax">Income tax paid (R)</label><input id="directTax" type="number" min="0" step="0.01" value="0"></div>
+</div></div>
+</div>
+<div class="section"><h2>Cash flows from investing activities</h2><div class="grid">
+<div class="field"><label for="assetPurchase">Purchase of property, plant and equipment (R)</label><input id="assetPurchase" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="assetSale">Proceeds from sale of property, plant and equipment (R)</label><input id="assetSale" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="investmentPurchase">Purchase of investments (R)</label><input id="investmentPurchase" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="investmentSale">Proceeds from sale of investments (R)</label><input id="investmentSale" type="number" min="0" step="0.01" value="0"></div>
+</div></div>
+<div class="section"><h2>Cash flows from financing activities</h2><div class="grid">
+<div class="field"><label for="shareIssue">Proceeds from issue of shares (R)</label><input id="shareIssue" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="borrowings">Proceeds from borrowings (R)</label><input id="borrowings" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="loanRepayment">Repayment of borrowings (R)</label><input id="loanRepayment" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="dividends">Dividends paid (R)</label><input id="dividends" type="number" min="0" step="0.01" value="0"></div>
+</div></div>
+<div class="actions"><button onclick="calculate()">Prepare statement</button><button class="secondary" onclick="example()">Load worked example</button><button class="secondary" onclick="resetForm()">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+<div class="results" id="results">
+<h2>Statement of cash flows</h2><div class="metrics">
+<div class="metric"><span>Net cash from operating activities</span><strong id="operatingTotal">—</strong></div>
+<div class="metric"><span>Net cash from investing activities</span><strong id="investingTotal">—</strong></div>
+<div class="metric"><span>Net cash from financing activities</span><strong id="financingTotal">—</strong></div>
+</div>
+<div class="tablewrap" style="margin-top:18px"><table><tbody id="statement"></tbody></table></div>
+<div class="status" id="check"></div>
+<div class="actions"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="copyStatement()">Copy statement</button></div>
+</div>
+</section>
+<p class="note">Learning aid: this is a simplified study template. Classification of interest, dividends and income taxes can depend on the applicable reporting framework and accounting policy; the calculator treats interest paid and income tax paid as operating cash flows, and dividends paid as financing cash flows. Include all relevant cash and cash-equivalent movements from your question. Non-cash investing and financing transactions are excluded from the statement and should be disclosed separately where required.</p>
+</main><footer>Online Accounting Calculator · Student Edition</footer>
+<script>
+const $=id=>document.getElementById(id);
+const ids=["opening","closing","profit","depreciation","impairment","loss","gain","finance","inventory","receivables","payables","interestPaid","taxPaid","customerReceipts","otherReceipts","supplierPayments","employeePayments","otherPayments","directInterest","directTax","assetPurchase","assetSale","investmentPurchase","investmentSale","shareIssue","borrowings","loanRepayment","dividends"];
+const val=id=>Number($(id).value||0);
+function toggleMethod(){const m=document.querySelector('input[name="method"]:checked').value;$("indirect").style.display=m==="indirect"?"block":"none";$("direct").style.display=m==="direct"?"block":"none";$("results").style.display="none";}
+function fmt(n){return (n<0?"−":"")+"R "+Math.abs(n).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calculate(){
+ $("error").textContent="";$("results").style.display="none";
+ for(const id of ids){if($(id).value.trim()==="")$(id).value="0";const n=Number($(id).value);if(!Number.isFinite(n)){ $("error").textContent="Enter valid numbers in all amount fields.";return;}if(!["opening","closing","profit","inventory","receivables","payables"].includes(id)&&n<0){$("error").textContent="Enter non-negative amounts for the listed receipts, payments and adjustments. Use negative working-capital changes only where indicated.";return;}}
+ const method=document.querySelector('input[name="method"]:checked').value;
+ let op=0,opRows=[];
+ if(method==="indirect"){
+ const p=val("profit"), adj=val("depreciation")+val("impairment")+val("loss")-val("gain")+val("finance");
+ const wc=-val("inventory")-val("receivables")+val("payables");
+ const before=p+adj+wc, after=before-val("interestPaid")-val("taxPaid");
+ opRows=[["Profit before tax",p],["Add: non-cash / non-operating adjustments",adj],["Cash generated before working-capital changes",p+adj],["Working-capital movements",wc],["Cash generated from operations",before],["Interest paid",-val("interestPaid")],["Income tax paid",-val("taxPaid")],["Net cash from operating activities",after]];
+ op=after;
+ }else{
+ const receipts=val("customerReceipts")+val("otherReceipts"),payments=val("supplierPayments")+val("employeePayments")+val("otherPayments");
+ op=receipts-payments-val("directInterest")-val("directTax");
+ opRows=[["Cash received from customers and other operating activities",receipts],["Cash paid to suppliers, employees and other operating activities",-payments],["Interest paid",-val("directInterest")],["Income tax paid",-val("directTax")],["Net cash from operating activities",op]];
+ }
+ const inv=val("assetSale")+val("investmentSale")-val("assetPurchase")-val("investmentPurchase");
+ const fin=val("shareIssue")+val("borrowings")-val("loanRepayment")-val("dividends");
+ const movement=op+inv+fin, opening=val("opening"), calculated=opening+movement, closing=val("closing"), difference=calculated-closing;
+ $("operatingTotal").textContent=fmt(op);$("investingTotal").textContent=fmt(inv);$("financingTotal").textContent=fmt(fin);
+ const rows=[["CASH FLOWS FROM OPERATING ACTIVITIES",""],...opRows,["Net cash from investing activities",inv],["Purchase of property, plant and equipment",-val("assetPurchase")],["Proceeds from sale of property, plant and equipment",val("assetSale")],["Purchase of investments",-val("investmentPurchase")],["Proceeds from sale of investments",val("investmentSale")],["Net cash from financing activities",fin],["Proceeds from issue of shares",val("shareIssue")],["Proceeds from borrowings",val("borrowings")],["Repayment of borrowings",-val("loanRepayment")],["Dividends paid",-val("dividends")],["Net increase / (decrease) in cash and cash equivalents",movement],["Opening cash and cash equivalents",opening],["Calculated closing cash and cash equivalents",calculated],["Closing cash and cash equivalents per question / records",closing]];
+ $("statement").innerHTML=rows.map((r,i)=>"<tr><td>"+r[0]+"</td><td>"+(r[1]===""?"":fmt(r[1]))+"</td></tr>").join("");
+ const check=$("check");if(Math.abs(difference)<0.005){check.className="status";check.textContent="✓ Cash movement agrees: calculated closing cash equals the closing balance entered."}else{check.className="status bad";check.textContent="Check required: calculated closing balance differs from the closing balance entered by "+fmt(difference)+". Review missing transactions, signs and classifications."}
+ window.lastStatement=rows.map(r=>r[0]+(r[1]===""?"":": "+fmt(r[1]))).join("\n");
+ $("results").style.display="block";
+}
+function example(){
+ const values={opening:25000,closing:42000,profit:80000,depreciation:12000,impairment:0,loss:0,gain:2000,finance:3000,inventory:5000,receivables:4000,payables:6000,interestPaid:3000,taxPaid:10000,customerReceipts:0,otherReceipts:0,supplierPayments:0,employeePayments:0,otherPayments:0,directInterest:0,directTax:0,assetPurchase:30000,assetSale:5000,investmentPurchase:0,investmentSale:0,shareIssue:10000,borrowings:0,loanRepayment:5000,dividends:5000};
+ for(const id in values)$(id).value=values[id];document.querySelector('input[name="method"][value="indirect"]').checked=true;toggleMethod();calculate();
+}
+function resetForm(){ids.forEach(id=>$(id).value="0");$("opening").value="";$("closing").value="";$("profit").value="";document.querySelector('input[name="method"][value="indirect"]').checked=true;toggleMethod();$("error").textContent="";}
+function copyStatement(){if(!window.lastStatement)return;const p=navigator.clipboard?.writeText(window.lastStatement);if(p)p.then(()=>$("check").textContent="Statement copied to clipboard.").catch(()=>$("check").textContent="Copy unavailable. Use Print / Save as PDF.");else $("check").textContent="Copy unavailable. Use Print / Save as PDF.";}
+</script></body></html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double-Entry Journal & General Ledger | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#687970;--line:#dce7e0;--red:#a33434}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%}header a{color:var(--green);font-weight:bold;text-decoration:none}
+main{max-width:1200px;margin:30px auto;padding:0 18px}.intro{margin-bottom:22px}.intro h1{font-size:clamp(27px,4vw,38px);margin:0 0 8px}.intro p{color:var(--muted);max-width:900px;margin:0}
+.notice{background:#eaf3ed;border-left:4px solid var(--green);padding:13px 16px;border-radius:7px;margin:18px 0;color:#345447}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0;box-shadow:0 3px 14px #183d2c08}
+.panel h2{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8f0eb;color:var(--dark)}button.danger{background:#f9eaea;color:#8c2d2d}
+button:focus,input:focus,select:focus{outline:2px solid #91c4ad;outline-offset:1px}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f3f7f4;color:#40594d;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+td input,td select{width:100%;min-width:90px;padding:9px;border:1px solid #ccd9d0;border-radius:6px;font:inherit}td .wide{min-width:145px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.totals{font-weight:bold;background:#f6f9f7}
+.status{padding:12px 14px;border-radius:8px;background:#f1f5f2;margin:14px 0;font-weight:bold}.status.good{background:#e7f5eb;color:#17613d}.status.bad{background:#fff0ee;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{background:#f2f6f3;padding:14px;border-radius:9px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:21px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#e8f0eb;color:var(--dark)}.tabs button.active{background:var(--green);color:#fff}
+.report{display:none}.report.active{display:block}.report table{min-width:0}.report td:last-child{text-align:right;font-variant-numeric:tabular-nums}.report .total td{font-weight:bold;border-top:2px solid #8da99a}
+.small{font-size:12px;color:var(--muted)}.empty{color:var(--muted);padding:12px 0}
+@media(max-width:700px){main{margin:20px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.metric strong{font-size:19px}}
+@media print{header,.actions,.tabs button,#journalPanel,.notice .no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}.report{display:block!important}.report table{min-width:0}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<section class="intro">
+<h1>Double-Entry Journal & General Ledger</h1>
+<p>Record transactions using debits and credits, check each journal, post entries to ledger accounts and produce a trial balance automatically.</p>
+</section>
+<div class="notice"><strong>How it works:</strong> Enter every debit and credit line for a transaction using the same journal reference. Each journal must balance before the system will post it. This is a study tool; always apply the accounting rules and account classifications required by your course.</div>
+
+<section class="panel" id="journalPanel">
+<h2>1. Record journal entries</h2>
+<p class="sub">Use one journal reference for all lines belonging to the same transaction. Enter the debit and credit on separate lines.</p>
+<div class="actions">
+<button class="secondary" onclick="loadExample()">Load worked example</button>
+<button class="secondary" onclick="addLine()">+ Add journal line</button>
+<button class="danger" onclick="clearJournal()">Clear journal</button>
+</div>
+<div class="table-wrap"><table id="journalTable">
+<thead><tr><th>Journal ref.</th><th>Date</th><th>Account name</th><th>Account type</th><th>Description</th><th>Debit (R)</th><th>Credit (R)</th><th></th></tr></thead>
+<tbody></tbody>
+<tfoot><tr class="totals"><td colspan="5">Journal totals</td><td id="totalDebit" class="num">R0.00</td><td id="totalCredit" class="num">R0.00</td><td></td></tr></tfoot>
+</table></div>
+<div id="journalStatus" class="status">Add journal lines to begin. Journals are checked separately by reference.</div>
+</section>
+
+<section class="panel">
+<h2>2. Post to the general ledger</h2>
+<p class="sub">Once all journal references balance, post the transactions. The ledger groups entries by account and calculates the closing balance using the account's normal balance.</p>
+<button onclick="postEntries()">Post balanced journals & generate ledger</button>
+<div id="postStatus" class="status">Your ledger has not been generated yet.</div>
+<div id="ledgerArea" style="display:none">
+<div class="grid" id="summary"></div>
+<div class="tabs">
+<button class="active" onclick="showTab('ledger',this)">General ledger</button>
+<button onclick="showTab('trial',this)">Trial balance</button>
+<button onclick="showTab('journals',this)">Journal check</button>
+</div>
+<div id="ledger" class="report active"></div>
+<div id="trial" class="report"></div>
+<div id="journals" class="report"></div>
+<div class="actions"><button class="secondary" onclick="window.print()">Print / Save as PDF</button></div>
+</div>
+</section>
+<p class="small">Amounts are shown in South African rand (R). This page does not save entries to an account or database. Export or print your work before leaving the page.</p>
+</main>
+<script>
+const types=['Asset','Liability','Equity','Income','Expense'];
+const money=n=>'R'+Math.abs(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addLine(ref='',date='',account='',type='Asset',description='',debit='',credit=''){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td><input aria-label="Journal reference" placeholder="e.g. J001" value="'+escapeHtml(ref)+'"></td><td><input aria-label="Date" type="date" value="'+escapeHtml(date)+'"></td><td><input class="wide" aria-label="Account name" placeholder="e.g. Bank" value="'+escapeHtml(account)+'"></td><td><select aria-label="Account type">'+types.map(t=>'<option>'+t+'</option>').join('')+'</select></td><td><input class="wide" aria-label="Description" placeholder="Transaction details" value="'+escapeHtml(description)+'"></td><td><input aria-label="Debit amount" type="number" min="0" step="0.01" value="'+debit+'"></td><td><input aria-label="Credit amount" type="number" min="0" step="0.01" value="'+credit+'"></td><td><button class="danger" onclick="this.closest(\'tr\').remove();refresh()">Remove</button></td>';
+ tr.querySelector('select').value=type;
+ tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',refresh));
+ document.querySelector('#journalTable tbody').appendChild(tr);refresh();
+}
+function readJournal(){
+ const lines=[];let error='';
+ document.querySelectorAll('#journalTable tbody tr').forEach((tr,i)=>{
+  const x=tr.querySelectorAll('input'),type=tr.querySelector('select').value;
+  const ref=x[0].value.trim(),date=x[1].value,account=x[2].value.trim(),description=x[3].value.trim();
+  const debit=Number(x[4].value||0),credit=Number(x[5].value||0);
+  const any=ref||date||account||description||x[4].value||x[5].value;
+  if(!any)return;
+  if(!ref||!account){error='Every used line needs a journal reference and account name.';return;}
+  if((x[4].value!==''&&(!Number.isFinite(debit)||debit<0))||(x[5].value!==''&&(!Number.isFinite(credit)||credit<0))){error='Amounts must be valid numbers of zero or more.';return;}
+  if(debit>0&&credit>0){error='A journal line cannot contain both a debit and a credit. Use two lines instead.';return;}
+  if(debit===0&&credit===0){error='Every used journal line needs a debit or credit amount.';return;}
+  lines.push({ref,date,account,type,description,debit,credit,index:i+1});
+ });
+ return {lines,error};
+}
+function groupsOf(lines){
+ const groups={};lines.forEach(l=>(groups[l.ref]??=[]).push(l));return groups;
+}
+function checkJournals(data){
+ const groups=groupsOf(data.lines),checks=Object.entries(groups).map(([ref,ls])=>{
+  const d=ls.reduce((s,l)=>s+l.debit,0),c=ls.reduce((s,l)=>s+l.credit,0);
+  return {ref,lines:ls,debit:d,credit:c,balanced:Math.abs(d-c)<0.005};
+ });
+ return {groups:checks,allBalanced:checks.length>0&&checks.every(x=>x.balanced)};
+}
+function refresh(){
+ const data=readJournal(),d=data.lines.reduce((s,l)=>s+l.debit,0),c=data.lines.reduce((s,l)=>s+l.credit,0);
+ document.getElementById('totalDebit').textContent=money(d);document.getElementById('totalCredit').textContent=money(c);
+ const el=document.getElementById('journalStatus');
+ if(data.error){el.className='status bad';el.textContent=data.error;return;}
+ if(!data.lines.length){el.className='status';el.textContent='Add journal lines to begin. Journals are checked separately by reference.';return;}
+ const checks=checkJournals(data),bad=checks.groups.filter(g=>!g.balanced);
+ if(!bad.length){el.className='status good';el.textContent=checks.groups.length+' journal(s) entered. Every journal balances. Total debits and credits: '+money(d)+'.';}
+ else{el.className='status bad';el.textContent=' '+bad.length+' journal(s) need attention: '+bad.map(g=>g.ref+' (difference '+money(Math.abs(g.debit-g.credit))+')').join('; ')+'.';}
+}
+function clearJournal(){
+ document.querySelector('#journalTable tbody').innerHTML='';
+ document.getElementById('ledgerArea').style.display='none';
+ document.getElementById('postStatus').className='status';
+ document.getElementById('postStatus').textContent='Your ledger has not been generated yet.';
+ refresh();
+}
+function loadExample(){
+ clearJournal();
+ const today=new Date().toISOString().slice(0,10);
+ const rows=[
+ ['J001',today,'Bank','Asset','Owner invests cash',50000,0],
+ ['J001',today,'Capital','Equity','Owner invests cash',0,50000],
+ ['J002',today,'Equipment','Asset','Equipment bought for cash',12000,0],
+ ['J002',today,'Bank','Asset','Equipment bought for cash',0,12000],
+ ['J003',today,'Bank','Asset','Services provided for cash',8000,0],
+ ['J003',today,'Service revenue','Income','Services provided for cash',0,8000],
+ ['J004',today,'Rent expense','Expense','Rent paid',2500,0],
+ ['J004',today,'Bank','Asset','Rent paid',0,2500],
+ ['J005',today,'Stationery expense','Expense','Stationery bought on credit',750,0],
+ ['J005',today,'Accounts payable','Liability','Stationery bought on credit',0,750],
+ ['J006',today,'Accounts receivable','Asset','Services provided on credit',4000,0],
+ ['J006',today,'Service revenue','Income','Services provided on credit',0,4000]
+ ];
+ rows.forEach(r=>addLine(...r));
+}
+function postEntries(){
+ const data=readJournal(),status=document.getElementById('postStatus');
+ if(data.error){status.className='status bad';status.textContent=data.error;return;}
+ if(!data.lines.length){status.className='status bad';status.textContent='Enter at least one journal before posting.';return;}
+ const checks=checkJournals(data);
+ if(!checks.allBalanced){status.className='status bad';status.textContent='Posting stopped. Balance every journal reference first. Check the journal status and Journal check tab.';renderJournalChecks(checks);return;}
+ const accounts={};
+ data.lines.forEach(l=>{
+  const key=l.account.trim().toLowerCase();
+  if(!accounts[key])accounts[key]={name:l.account.trim(),type:l.type,debit:0,credit:0,entries:[]};
+  if(accounts[key].type!==l.type){status.className='status bad';status.textContent='The account "'+l.account+'" has been assigned more than one account type. Use one consistent type for each account.';return;}
+  accounts[key].debit+=l.debit;accounts[key].credit+=l.credit;accounts[key].entries.push(l);
+ });
+ if(status.className.includes('bad')&&status.textContent.startsWith('The account'))return;
+ const list=Object.values(accounts).sort((a,b)=>a.name.localeCompare(b.name));
+ list.forEach(a=>a.balance=(a.type==='Asset'||a.type==='Expense'?1:-1)*(a.debit-a.credit));
+ const debitTB=list.reduce((s,a)=>s+Math.max(a.balance,0),0),creditTB=list.reduce((s,a)=>s+Math.max(-a.balance,0),0);
+ const allD=data.lines.reduce((s,l)=>s+l.debit,0),allC=data.lines.reduce((s,l)=>s+l.credit,0);
+ status.className='status good';status.textContent='Successfully posted '+checks.groups.length+' balanced journal(s) across '+list.length+' ledger account(s).';
+ document.getElementById('ledgerArea').style.display='block';
+ document.getElementById('summary').innerHTML=[
+ ['Journal entries',checks.groups.length],['Ledger accounts',list.length],['Total posted debits',money(allD)],['Total posted credits',money(allC)],['Trial balance debits',money(debitTB)],['Trial balance credits',money(creditTB)]
+ ].map(x=>'<div class="metric"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('');
+ renderLedger(list);renderTrialBalance(list,debitTB,creditTB);renderJournalChecks(checks);
+ showTab('ledger',document.querySelector('.tabs button'));
+ document.getElementById('ledgerArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderLedger(accounts){
+ let html='<h3>General ledger accounts</h3><p class="small">Debit and credit totals are shown for each account. Closing balances follow the normal balance for the selected account type.</p>';
+ accounts.forEach(a=>{
+  const normal=a.type==='Asset'||a.type==='Expense'?'Debit':'Credit';
+  html+='<h3>'+escapeHtml(a.name)+' <span class="small">('+a.type+')</span></h3><table><thead><tr><th>Journal ref.</th><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th></tr></thead><tbody>';
+  a.entries.forEach(e=>html+='<tr><td>'+escapeHtml(e.ref)+'</td><td>'+escapeHtml(e.date||'—')+'</td><td>'+escapeHtml(e.description||'—')+'</td><td class="num">'+(e.debit?money(e.debit):'—')+'</td><td class="num">'+(e.credit?money(e.credit):'—')+'</td></tr>');
+  html+='<tr class="total"><td colspan="3">Account totals</td><td>'+money(a.debit)+'</td><td>'+money(a.credit)+'</td></tr><tr><td colspan="3">Closing balance ('+normal+')</td><td colspan="2">'+money(Math.abs(a.balance))+' '+normal+'</td></tr></tbody></table>';
+ });
+ document.getElementById('ledger').innerHTML=html;
+}
+function renderTrialBalance(accounts,d,c){
+ let html='<h3>Trial balance</h3><p class="small">Balances are classified by normal balance: assets and expenses normally carry debit balances; liabilities, equity and income normally carry credit balances.</p><table><thead><tr><th>Account</th><th>Type</th><th>Debit (R)</th><th>Credit (R)</th></tr></thead><tbody>';
+ accounts.forEach(a=>html+='<tr><td>'+escapeHtml(a.name)+'</td><td>'+a.type+'</td><td class="num">'+(a.balance>0?money(a.balance):'—')+'</td><td class="num">'+(a.balance<0?money(-a.balance):'—')+'</td></tr>');
+ html+='<tr class="total"><td colspan="2">Totals</td><td class="num">'+money(d)+'</td><td class="num">'+money(c)+'</td></tr></tbody></table>';
+ html+='<div class="status '+(Math.abs(d-c)<0.005?'good':'bad')+'">'+(Math.abs(d-c)<0.005?'Trial balance balances.':'Trial balance difference: '+money(Math.abs(d-c)))+'</div>';
+ document.getElementById('trial').innerHTML=html;
+}
+function renderJournalChecks(checks){
+ let html='<h3>Journal balance checks</h3><table><thead><tr><th>Reference</th><th>Lines</th><th>Total debits</th><th>Total credits</th><th>Result</th></tr></thead><tbody>';
+ checks.groups.forEach(g=>html+='<tr><td>'+escapeHtml(g.ref)+'</td><td>'+g.lines.length+'</td><td class="num">'+money(g.debit)+'</td><td class="num">'+money(g.credit)+'</td><td>'+(g.balanced?'Balanced':'Difference: '+money(Math.abs(g.debit-g.credit)))+'</td></tr>');
+ html+='</tbody></table>';document.getElementById('journals').innerHTML=html;
+}
+function showTab(id,btn){
+ document.querySelectorAll('.report').forEach(el=>el.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.tabs button').forEach(el=>el.classList.remove('active'));
+ btn.classList.add('active');
+}
+loadExample();
+</script>
+</body>
+</html>

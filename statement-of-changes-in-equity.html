@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Statement of Changes in Equity Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--light:#f5f8f6;--muted:#718078;--line:#e3ebe6}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark)}header{padding:18px 7%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-weight:800;color:var(--green)}a{color:var(--green);text-decoration:none}main{max-width:1150px;margin:auto;padding:38px 22px 65px}.tag{font-size:12px;font-weight:bold;letter-spacing:1px;color:var(--green)}h1{font-size:clamp(29px,4vw,42px);margin:12px 0}.intro{color:var(--muted);line-height:1.65;max-width:850px}.card{border:1px solid var(--line);border-radius:13px;padding:22px;margin:20px 0}.card h2{font-size:21px;margin:0 0 8px}.sub{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}.field input,.field select{width:100%;padding:11px;border:1px solid #ccd8d0;border-radius:7px;font-size:15px}.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:7px;padding:12px 17px;background:var(--green);color:white;font-weight:bold;cursor:pointer}.btn.alt{background:#edf3ef;color:var(--green)}.result{display:none;background:var(--light);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}.result.show{display:block}.result h3{margin:0 0 12px}.big{font-size:27px;color:var(--green);font-weight:800;margin:5px 0 12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:14px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:#edf3ef}tfoot{font-weight:bold;background:#f7faf8}.note{background:#fff8e8;border:1px solid #f0dfb7;border-radius:9px;padding:13px 15px;color:#6f5724;font-size:13px;line-height:1.6}.working{font-size:14px;line-height:1.7;color:#40564b}.positive{color:var(--green)}.negative{color:#a33d36}footer{border-top:1px solid var(--line);padding:24px 7%;color:var(--muted);font-size:13px}@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){main{padding:28px 15px}.grid{grid-template-columns:1fr}.card{padding:17px}}@media print{header,.actions,footer{display:none!important}main{padding:0}.card{break-inside:avoid}.result{display:block!important}}
+</style></head><body>
+<header><div class="logo">◈ Online Accounting Calculator</div><a href="index.html">← Back to all tools</a></header>
+<main><div class="tag">ADVANCED FINANCIAL ACCOUNTING</div><h1>Statement of Changes in Equity</h1>
+<p class="intro">Prepare a statement showing how each component of equity changed during the financial year. Enter opening balances and movements, then generate a clear statement with supporting workings and a closing equity check.</p>
+<div class="card"><h2>1. Statement details</h2><p class="sub">Choose the reporting period and currency label for your workings.</p><div class="grid">
+<div class="field"><label for="entity">Entity name</label><input id="entity" value="Example Ltd"></div>
+<div class="field"><label for="period">Financial year ended</label><input id="period" value="28 February 2026"></div>
+<div class="field"><label for="currency">Currency symbol</label><select id="currency"><option value="R">South African rand (R)</option><option value="$">US dollar ($)</option><option value="£">Pound sterling (£)</option></select></div></div></div>
+<div class="card"><h2>2. Opening equity balances</h2><p class="sub">Enter the balances at the beginning of the reporting period. Use positive values for credit balances in equity.</p><div class="grid">
+<div class="field"><label for="openShare">Share capital</label><input id="openShare" type="number" min="0" step=".01" value="100000"></div>
+<div class="field"><label for="openRetained">Retained earnings</label><input id="openRetained" type="number" min="0" step=".01" value="45000"></div>
+<div class="field"><label for="openReval">Revaluation reserve</label><input id="openReval" type="number" min="0" step=".01" value="10000"></div>
+<div class="field"><label for="openOther">Other reserves</label><input id="openOther" type="number" min="0" step=".01" value="5000"></div>
+</div></div>
+<div class="card"><h2>3. Movements during the year</h2><p class="sub">Enter movements as positive amounts in the relevant fields. Profit, dividends and other movements are allocated to the relevant equity component. Enter a loss or decrease as a positive amount in the deduction field.</p>
+<div class="grid">
+<div class="field"><label for="issue">New shares issued</label><input id="issue" type="number" min="0" step=".01" value="20000"><small>Increase in share capital.</small></div>
+<div class="field"><label for="profit">Profit for the year</label><input id="profit" type="number" step=".01" value="30000"><small>Enter a loss as a negative amount.</small></div>
+<div class="field"><label for="dividends">Dividends declared</label><input id="dividends" type="number" min="0" step=".01" value="8000"><small>Reduction in retained earnings.</small></div>
+<div class="field"><label for="revalIncrease">Revaluation surplus / increase</label><input id="revalIncrease" type="number" min="0" step=".01" value="4000"></div>
+<div class="field"><label for="revalDecrease">Revaluation decrease charged to reserve</label><input id="revalDecrease" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="otherIncrease">Other comprehensive income / reserve increase</label><input id="otherIncrease" type="number" min="0" step=".01" value="1500"></div>
+<div class="field"><label for="otherDecrease">Other reserve decrease</label><input id="otherDecrease" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="transferOut">Transfer from retained earnings to other reserves</label><input id="transferOut" type="number" min="0" step=".01" value="2000"></div>
+<div class="field"><label for="transferIn">Transfer into retained earnings from other reserves</label><input id="transferIn" type="number" min="0" step=".01" value="0"></div>
+</div>
+<div class="actions"><button class="btn" id="calculate">Prepare statement</button><button class="btn alt" id="example">Load worked example</button><button class="btn alt" id="reset">Reset</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</div>
+<div class="note"><b>Important accounting assumptions:</b> This is an educational template, not a complete IFRS statement generator. It treats the revaluation reserve and other reserves as separate equity components, assumes the entered revaluation/other comprehensive income movements are recognised directly in those reserves, and assumes dividends are deducted from retained earnings. Actual presentation and recognition depend on the applicable reporting framework and the facts in the question. A transfer between reserves changes the columns but not total equity.</div>
+</main><footer>Online Accounting Calculator · Educational use · Follow the accounting framework and instructions specified in your question.</footer>
+<script>
+const ids=['openShare','openRetained','openReval','openOther','issue','profit','dividends','revalIncrease','revalDecrease','otherIncrease','otherDecrease','transferOut','transferIn'];
+const val=id=>Number(document.getElementById(id).value);
+const money=n=>document.getElementById('currency').value+' '+Math.abs(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const signed=n=>n<0?'('+money(n)+')':money(n);
+document.getElementById('calculate').addEventListener('click',()=>{
+ const v={};ids.forEach(id=>v[id]=val(id));
+ if(ids.some(id=>!Number.isFinite(v[id]))||ids.filter(id=>id!=='profit').some(id=>v[id]<0)){alert('Enter valid amounts. Only profit or loss may be negative.');return}
+ const shareOpen=v.openShare,retOpen=v.openRetained,revalOpen=v.openReval,otherOpen=v.openOther;
+ const shareClose=shareOpen+v.issue;
+ const retainedClose=retOpen+v.profit-v.dividends-v.transferOut+v.transferIn;
+ const revalClose=revalOpen+v.revalIncrease-v.revalDecrease;
+ const otherClose=otherOpen+v.otherIncrease-v.otherDecrease+v.transferOut-v.transferIn;
+ const opening=shareOpen+retOpen+revalOpen+otherOpen;
+ const closing=shareClose+retainedClose+revalClose+otherClose;
+ const movement=closing-opening;
+ const entity=document.getElementById('entity').value.trim()||'Entity';
+ const period=document.getElementById('period').value.trim()||'Reporting period';
+ const rows=[
+ ['Balance at beginning of year',shareOpen,retOpen,revalOpen,otherOpen,opening],
+ ['Issue of shares',v.issue,0,0,0,v.issue],
+ ['Profit / (loss) for the year',0,v.profit,0,0,v.profit],
+ ['Dividends declared',0,-v.dividends,0,0,-v.dividends],
+ ['Revaluation movement',0,0,v.revalIncrease-v.revalDecrease,0,v.revalIncrease-v.revalDecrease],
+ ['Other comprehensive income / reserve movement',0,0,0,v.otherIncrease-v.otherDecrease,v.otherIncrease-v.otherDecrease],
+ ['Transfers between reserves',0,-v.transferOut+v.transferIn,0,v.transferOut-v.transferIn,0],
+ ['Balance at end of year',shareClose,retainedClose,revalClose,otherClose,closing]
+ ];
+ const fmt=n=>n<0?'('+money(n)+')':money(n);
+ let html='<h3>'+entity+' — Statement of Changes in Equity</h3><p class="sub">For the year ended '+period+'</p><div class="big">Closing total equity: '+money(closing)+'</div><div class="tablewrap"><table><thead><tr><th>Movement</th><th>Share capital</th><th>Retained earnings</th><th>Revaluation reserve</th><th>Other reserves</th><th>Total equity</th></tr></thead><tbody>';
+ rows.forEach((r,i)=>{html+='<tr'+(i===0||i===7?' style="font-weight:bold;background:#f5f8f6"':'')+'><td>'+r[0]+'</td>'+r.slice(1).map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>'});
+ html+='</tbody></table></div><p class="working"><b>Reconciliation:</b> Opening equity '+money(opening)+' plus net movements '+signed(movement)+' equals closing equity '+money(closing)+'.</p><p class="working">Share capital: '+money(shareOpen)+' + new shares '+money(v.issue)+' = '+money(shareClose)+'.</p><p class="working">Retained earnings: '+money(retOpen)+' + profit / (loss) '+signed(v.profit)+' − dividends '+money(v.dividends)+' − transfer out '+money(v.transferOut)+' + transfer in '+money(v.transferIn)+' = '+signed(retainedClose)+'.</p><p class="working">Revaluation reserve: '+money(revalOpen)+' + increase '+money(v.revalIncrease)+' − decrease '+money(v.revalDecrease)+' = '+signed(revalClose)+'.</p><p class="working">Other reserves: '+money(otherOpen)+' + increase '+money(v.otherIncrease)+' − decrease '+money(v.otherDecrease)+' + transfer in '+money(v.transferOut)+' − transfer out '+money(v.transferIn)+' = '+signed(otherClose)+'.</p><p class="working positive"><b>Check:</b> The transfer between retained earnings and other reserves has no effect on total equity. Total movement agrees to the sum of the individual equity movements.</p>';
+ const el=document.getElementById('result');el.innerHTML=html;el.classList.add('show');
+});
+document.getElementById('example').addEventListener('click',()=>{const data={openShare:100000,openRetained:45000,openReval:10000,openOther:5000,issue:20000,profit:30000,dividends:8000,revalIncrease:4000,revalDecrease:0,otherIncrease:1500,otherDecrease:0,transferOut:2000,transferIn:0};Object.entries(data).forEach(([k,v])=>document.getElementById(k).value=v);document.getElementById('entity').value='Example Ltd';document.getElementById('period').value='28 February 2026';document.getElementById('result').classList.remove('show')});
+document.getElementById('reset').addEventListener('click',()=>{ids.forEach(id=>document.getElementById(id).value=0);document.getElementById('entity').value='';document.getElementById('period').value='';document.getElementById('result').classList.remove('show')});
+</script></body></html>

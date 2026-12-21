@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounts Receivable & Payable Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#718078;--line:#e3ebe6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg)}
+header{background:#fff;padding:20px 7%;border-bottom:1px solid var(--line)}header a{color:var(--green);text-decoration:none;font-weight:bold}
+main{max-width:1000px;margin:40px auto;padding:0 18px}h1{font-size:31px;margin:0 0 10px}.subtitle{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:22px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tab{background:#edf5f0;color:var(--green)}.tab.active{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{margin-bottom:13px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}input{width:100%;padding:12px;border:1px solid #d8e3dc;border-radius:8px;font-size:15px;color:var(--dark)}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:12px 17px;font-size:14px;font-weight:bold;cursor:pointer}.secondary{background:#edf5f0;color:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}h2{font-size:20px;margin:22px 0 12px}
+.hint,.note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f2f8f4;padding:15px;border-radius:10px}.metric span{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.metric strong{font-size:18px;color:var(--green);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}th{background:#f5f8f6;color:#52635b}
+.tablewrap{overflow-x:auto}.results{display:none;margin-top:24px}.status{padding:14px;border-radius:9px;background:#f2f8f4;margin-top:14px;font-weight:bold}.status.bad{background:#fff3f1;color:#a83225}.error{color:#b42318;font-size:14px;margin-top:12px}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.grid,.metrics{grid-template-columns:1fr}.panel{padding:17px}h1{font-size:26px}}
+@media print{header,.tabs,.actions,button{display:none!important}body{background:#fff}.panel{border:0;padding:0}.results{display:block!important}}
+</style></head><body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<h1>Accounts Receivable & Payable Calculator</h1>
+<p class="subtitle">Prepare debtor and creditor control account workings, calculate closing balances, and check customer or supplier ledger totals against the control account.</p>
+<section class="panel">
+<div class="tabs">
+<button id="receivableTab" class="tab active" onclick="setMode('receivable')">Accounts receivable (Debtors)</button>
+<button id="payableTab" class="tab" onclick="setMode('payable')">Accounts payable (Creditors)</button>
+</div>
+<div id="modeIntro" class="hint">Accounts receivable normally has a debit balance. Add transactions that increase amounts owed by customers and subtract collections, returns and reductions.</div>
+<div class="grid">
+<div class="field"><label id="openingLabel" for="opening">Opening accounts receivable balance (R)</label><input id="opening" type="number" min="0" step="0.01" placeholder="e.g. 18000"></div>
+<div class="field"><label for="closingExpected">Closing balance per question / ledger (R) – optional</label><input id="closingExpected" type="number" min="0" step="0.01" placeholder="Leave blank if unknown"></div>
+</div>
+<h2 id="movementTitle">Transactions during the period</h2>
+<div class="grid" id="movementFields"></div>
+<div class="actions"><button onclick="calculate()">Calculate closing balance</button><button class="secondary" onclick="example()">Load worked example</button><button class="secondary" onclick="resetForm()">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+<div class="results" id="results">
+<h2>Control account summary</h2>
+<div class="metrics">
+<div class="metric"><span>Opening balance</span><strong id="openingResult">—</strong></div>
+<div class="metric"><span>Net movement</span><strong id="movementResult">—</strong></div>
+<div class="metric"><span>Closing balance</span><strong id="closingResult">—</strong></div>
+</div>
+<div class="status" id="check"></div>
+<h2 id="accountTitle">Accounts receivable control account</h2>
+<div class="tablewrap"><table><thead><tr><th>Details</th><th>Debit (R)</th><th>Credit (R)</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+<h2>Double-check: customer / supplier ledger reconciliation</h2>
+<div class="grid">
+<div class="field"><label for="ledgerTotal">Total of individual customer / supplier balances (R)</label><input id="ledgerTotal" type="number" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="ledgerSide">Ledger total balance type</label><select id="ledgerSide" style="width:100%;padding:12px;border:1px solid #d8e3dc;border-radius:8px"><option value="normal">Normal balance (debtors debit / creditors credit)</option><option value="opposite">Opposite balance</option></select></div>
+</div>
+<div class="actions"><button class="secondary" onclick="checkLedger()">Compare ledger total</button></div>
+<div id="ledgerCheck" class="status" style="display:none"></div>
+<div class="actions"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="copyResult()">Copy workings</button></div>
+</div>
+</section>
+<p class="note">Study note: the control account summarises amounts owed by customers (receivables/debtors) or owed to suppliers (payables/creditors). The calculator assumes a normal opening balance and positive transaction inputs. It is a study aid: use the exact items, signs and account classifications given in your question. Customer/supplier sub-ledger totals should agree with the related control account after reconciling differences.</p>
+</main><footer>Online Accounting Calculator · Student Edition</footer>
+<script>
+const $=id=>document.getElementById(id);let mode="receivable",lastText="";
+const fields=[
+{id:"creditSales",label:"Credit sales",receivable:"add",payable:null},
+{id:"salesReturns",label:"Sales returns / allowances",receivable:"subtract",payable:null},
+{id:"receipts",label:"Receipts from customers",receivable:"subtract",payable:null},
+{id:"discountAllowed",label:"Discounts allowed",receivable:"subtract",payable:null},
+{id:"badDebts",label:"Bad debts written off",receivable:"subtract",payable:null},
+{id:"interestCustomer",label:"Interest charged to customers",receivable:"add",payable:null},
+{id:"creditPurchases",label:"Credit purchases",receivable:null,payable:"add"},
+{id:"purchaseReturns",label:"Purchase returns",receivable:null,payable:"subtract"},
+{id:"payments",label:"Payments to suppliers",receivable:null,payable:"subtract"},
+{id:"discountReceived",label:"Discounts received",receivable:null,payable:"subtract"},
+{id:"interestSupplier",label:"Interest charged by suppliers",receivable:null,payable:"add"},
+{id:"contra",label:"Contra / set-off between debtor and creditor",receivable:"subtract",payable:"subtract"},
+{id:"otherIncrease",label:"Other increase (describe in workings)",receivable:"add",payable:"add"},
+{id:"otherDecrease",label:"Other decrease (describe in workings)",receivable:"subtract",payable:"subtract"}
+];
+function setMode(next){mode=next;$("receivableTab").classList.toggle("active",mode==="receivable");$("payableTab").classList.toggle("active",mode==="payable");$("openingLabel").textContent=mode==="receivable"?"Opening accounts receivable balance (R)":"Opening accounts payable balance (R)";$("modeIntro").textContent=mode==="receivable"?"Receivables normally have a debit balance. Credit sales and interest charged increase the amount owed; receipts, returns, discounts, bad debts and contra reduce it.":"Payables normally have a credit balance. Credit purchases and supplier interest increase the amount owed; payments, returns, discounts and contra reduce it.";renderFields();$("results").style.display="none";$("error").textContent="";}
+function renderFields(){const active=fields.filter(f=>f[mode]);$("movementFields").innerHTML=active.map(f=>'<div class="field"><label for="'+f.id+'">'+f.label+' (R)</label><input id="'+f.id+'" type="number" min="0" step="0.01" value="0"></div>').join("");}
+function val(id){return Number($(id)?.value||0)}function money(n){return "R "+Math.abs(n).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calculate(){
+$("error").textContent="";$("results").style.display="none";
+if($("opening").value.trim()===""){ $("error").textContent="Enter the opening balance.";return;}
+const opening=Number($("opening").value);if(!Number.isFinite(opening)||opening<0){$("error").textContent="Opening balance must be a valid amount of zero or more.";return;}
+const active=fields.filter(f=>f[mode]);let balance=opening,added=0,reduced=0,lines=[];
+for(const f of active){const input=$(f.id);if(!input||input.value.trim()==="")continue;const n=Number(input.value);if(!Number.isFinite(n)||n<0){$("error").textContent="All transaction amounts must be valid numbers of zero or more.";return;}if(!n)continue;const direction=f[mode];balance+=direction==="add"?n:-n;if(direction==="add")added+=n;else reduced+=n;lines.push({label:f.label,amount:n,direction});}
+if(balance<-.005){$("error").textContent="The reductions exceed the opening balance plus increases. Check the amounts or include any missing increase.";return;}
+balance=Math.max(0,balance);
+$("openingResult").textContent=money(opening);$("movementResult").textContent=(added-reduced<0?"−":"")+money(added-reduced);$("closingResult").textContent=money(balance);
+$("accountTitle").textContent=mode==="receivable"?"Accounts receivable (debtors) control account":"Accounts payable (creditors) control account";
+let rows=[];
+if(mode==="receivable"){
+rows.push(["Balance b/d",opening,0]);lines.forEach(x=>rows.push([x.label,x.direction==="add"?x.amount:0,x.direction==="subtract"?x.amount:0]));rows.push(["Balance c/d",0,balance]);
+}else{
+rows.push(["Balance b/d",0,opening]);lines.forEach(x=>rows.push([x.label,x.direction==="subtract"?x.amount:0,x.direction==="add"?x.amount:0]));rows.push(["Balance c/d",balance,0]);
+}
+$("accountRows").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+(r[1]?money(r[1]):"—")+"</td><td>"+(r[2]?money(r[2]):"—")+"</td></tr>").join("");
+const expected=$("closingExpected").value.trim();let msg="Closing balance calculated. Enter a closing balance from your question to compare it.";
+if(expected!==""){const n=Number(expected);if(!Number.isFinite(n)||n<0){$("error").textContent="Expected closing balance must be a valid amount of zero or more.";return;}const diff=balance-n;msg=Math.abs(diff)<.005?"✓ The calculated closing balance agrees with the balance supplied.":"Difference to investigate: "+(diff<0?"short by ":"over by ")+money(Math.abs(diff))+" compared with the supplied closing balance.";}
+$("check").textContent=msg;$("check").className="status"+(expected!==""&&Math.abs(balance-Number(expected))>=.005?" bad":"");
+lastText=$("accountTitle").textContent+"\n"+rows.map(r=>r[0]+" | Dr "+(r[1]?money(r[1]):"—")+" | Cr "+(r[2]?money(r[2]):"—")).join("\n")+"\nClosing balance: "+money(balance);
+$("results").style.display="block";$("ledgerCheck").style.display="none";
+}
+function example(){
+$("closingExpected").value=mode==="receivable"?28200:19500;
+if(mode==="receivable"){$("opening").value=18000;fields.filter(f=>f.receivable).forEach(f=>$(f.id).value=0);Object.entries({creditSales:65000,salesReturns:2500,receipts:48000,discountAllowed:1000,badDebts:500,interestCustomer:200,contra:3000}).forEach(([id,v])=>$(id).value=v);}
+else{$("opening").value=14000;fields.filter(f=>f.payable).forEach(f=>$(f.id).value=0);Object.entries({creditPurchases:52000,purchaseReturns:4000,payments:39000,discountReceived:800,interestSupplier:300,contra:3000}).forEach(([id,v])=>$(id).value=v);}
+calculate();
+}
+function resetForm(){$("opening").value="";$("closingExpected").value="";$("ledgerTotal").value="";renderFields();$("results").style.display="none";$("error").textContent="";$("ledgerCheck").style.display="none";}
+function checkLedger(){const raw=$("ledgerTotal").value.trim();if(raw===""){ $("ledgerCheck").style.display="block";$("ledgerCheck").className="status bad";$("ledgerCheck").textContent="Enter the total of the individual customer / supplier balances first.";return;}const total=Number(raw);if(!Number.isFinite(total)||total<0){$("ledgerCheck").style.display="block";$("ledgerCheck").className="status bad";$("ledgerCheck").textContent="Enter a valid non-negative ledger total.";return;}const closing=Number($("closingResult").textContent.replace(/[^0-9.-]/g,"").replace(/,/g,""));const signed=$("ledgerSide").value==="opposite"?-total:total;const expected=mode==="receivable"?closing:-closing;const diff=Math.abs(Math.abs(signed)-Math.abs(expected));$("ledgerCheck").style.display="block";$("ledgerCheck").className="status"+(diff<.005?"":" bad");$("ledgerCheck").textContent=diff<.005?"✓ The sub-ledger total agrees with the control account.":"The sub-ledger total differs from the control account by "+money(diff)+". Review unposted items, errors and individual account balances.";}
+function copyResult(){if(!lastText)return; if(navigator.clipboard?.writeText){navigator.clipboard.writeText(lastText).then(()=>$("check").textContent="Workings copied to clipboard.").catch(()=>$("check").textContent="Copy unavailable; use Print / Save as PDF.");}else $("check").textContent="Copy unavailable; use Print / Save as PDF.";}
+renderFields();
+</script></body></html>

@@ -123,7 +123,7 @@ function calculate(){
  $("results").style.display="block";
 }
 function example(){
- const values={opening:25000,closing:42000,profit:80000,depreciation:12000,impairment:0,loss:0,gain:2000,finance:3000,inventory:5000,receivables:4000,payables:6000,interestPaid:3000,taxPaid:10000,customerReceipts:0,otherReceipts:0,supplierPayments:0,employeePayments:0,otherPayments:0,directInterest:0,directTax:0,assetPurchase:30000,assetSale:5000,investmentPurchase:0,investmentSale:0,shareIssue:10000,borrowings:0,loanRepayment:5000,dividends:5000};
+ const values={opening:25000,closing:42000,profit:80000,depreciation:12000,impairment:0,loss:0,gain:2000,finance:3000,inventory:5000,receivables:4000,payables:6000,interestPaid:3000,taxPaid:45000,customerReceipts:0,otherReceipts:0,supplierPayments:0,employeePayments:0,otherPayments:0,directInterest:0,directTax:0,assetPurchase:30000,assetSale:5000,investmentPurchase:0,investmentSale:0,shareIssue:10000,borrowings:0,loanRepayment:5000,dividends:5000};
  for(const id in values)$(id).value=values[id];document.querySelector('input[name="method"][value="indirect"]').checked=true;toggleMethod();calculate();
 }
 function resetForm(){ids.forEach(id=>$(id).value="0");$("opening").value="";$("closing").value="";$("profit").value="";document.querySelector('input[name="method"][value="indirect"]').checked=true;toggleMethod();$("error").textContent="";}

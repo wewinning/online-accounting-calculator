@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAT & Tax Accounting Suite | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--light:#f5f8f6;--muted:#718078;--line:#e3ebe6;--red:#a33d36}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:#fff}
+header{padding:18px 7%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--green)}header a{color:var(--green);text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:38px 22px 70px}.eyebrow{color:var(--green);font-weight:bold;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(30px,4vw,42px);margin:12px 0} .intro{color:var(--muted);line-height:1.65;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}.tab{border:1px solid var(--line);background:#fff;padding:12px 16px;border-radius:8px;cursor:pointer;color:var(--dark);font-weight:bold}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}.card{border:1px solid var(--line);border-radius:13px;padding:24px;margin-bottom:18px}.card h2{font-size:22px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:7px;font-size:15px;color:var(--dark);background:white}.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:7px;padding:12px 18px;cursor:pointer;font-weight:bold;background:var(--green);color:white}.btn.secondary{background:#edf3ef;color:var(--green)}.result{background:var(--light);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px;display:none}.result.show{display:block}.result h3{margin:0 0 12px}.big{font-size:28px;font-weight:800;color:var(--green);margin:4px 0 10px}.rows{display:grid;grid-template-columns:1fr auto;gap:9px;padding-top:9px;border-top:1px solid var(--line);font-size:14px}.rows strong{text-align:right}.note{background:#fff8e8;border:1px solid #f0dfb7;border-radius:9px;padding:13px 15px;color:#6f5724;font-size:13px;line-height:1.55;margin-top:16px}
+.good{color:var(--green)}.bad{color:var(--red)}.tablewrap{overflow-x:auto;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{background:var(--light)}td:last-child,th:last-child{text-align:right}.steps{line-height:1.7;color:#42564c;font-size:14px}footer{border-top:1px solid var(--line);padding:24px 7%;color:var(--muted);font-size:13px}
+@media(max-width:650px){main{padding:28px 16px 55px}.grid{grid-template-columns:1fr}.card{padding:18px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:11px 8px;font-size:13px}}
+@media print{header,.tabs,.actions,footer{display:none!important}main{padding:0}.panel{display:block!important}.card{break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="logo">◈ Online Accounting Calculator</div><a href="index.html">← Back to all tools</a></header>
+<main>
+<div class="eyebrow">SOUTH AFRICAN ACCOUNTING STUDY TOOL</div>
+<h1>VAT Accounting Suite</h1>
+<p class="intro">Work through VAT calculations, prepare a simplified VAT return and understand how VAT moves through the VAT control account. Enter amounts in rand (R). The tool shows the workings and suggested double entries.</p>
+<div class="tabs">
+<button class="tab active" data-tab="convert">VAT calculator</button>
+<button class="tab" data-tab="return">VAT return</button>
+<button class="tab" data-tab="control">VAT control account</button>
+</div>
+
+<section class="panel active" id="convert">
+<div class="card">
+<h2>VAT-inclusive and VAT-exclusive calculator</h2><p class="sub">Convert an amount between VAT-exclusive and VAT-inclusive values. Select the rate that applies to the transaction.</p>
+<div class="grid">
+<div class="field"><label for="conversionMode">Amount entered</label><select id="conversionMode"><option value="exclusive">VAT-exclusive amount</option><option value="inclusive">VAT-inclusive amount</option></select></div>
+<div class="field"><label for="rate">VAT rate (%)</label><input id="rate" type="number" min="0" max="100" step="0.01" value="15"></div>
+<div class="field"><label for="amount">Amount (R)</label><input id="amount" type="number" min="0" step="0.01" value="1150"></div>
+</div>
+<div class="actions"><button class="btn" id="convertBtn">Calculate VAT</button><button class="btn secondary" id="convertReset">Reset</button></div>
+<div class="result" id="convertResult" aria-live="polite"></div>
+</div>
+<div class="note">Learning reminder: zero-rated supplies and exempt supplies are not the same thing. This calculator only performs arithmetic; it does not decide how a particular supply should be classified.</div>
+</section>
+
+<section class="panel" id="return">
+<div class="card">
+<h2>Simplified VAT return calculator</h2><p class="sub">Enter the VAT amounts (not the gross sales or purchase totals). The calculator determines whether the period results in VAT payable or a VAT refund position.</p>
+<div class="grid">
+<div class="field"><label for="outputVat">Output VAT on sales (R)</label><input id="outputVat" type="number" min="0" step="0.01" value="15000"><small>VAT charged on taxable supplies.</small></div>
+<div class="field"><label for="inputVat">Claimable input VAT (R)</label><input id="inputVat" type="number" min="0" step="0.01" value="9200"><small>Only enter input VAT that is allowable for the exercise.</small></div>
+<div class="field"><label for="returnAdjust">Net VAT adjustments (R)</label><input id="returnAdjust" type="number" step="0.01" value="250"><small>Positive increases VAT payable; negative reduces it.</small></div>
+<div class="field"><label for="period">VAT period reference</label><input id="period" type="text" placeholder="e.g. February 2026"></div>
+</div>
+<div class="actions"><button class="btn" id="returnBtn">Calculate VAT position</button><button class="btn secondary" id="returnReset">Load example</button></div>
+<div class="result" id="returnResult" aria-live="polite"></div>
+</div>
+<div class="note">This is a learning worksheet, not an official SARS VAT201 return. Input VAT deductibility, timing, documentation and special supply rules can affect an actual return. Follow the facts and rules stated in your assignment or current SARS guidance.</div>
+</section>
+
+<section class="panel" id="control">
+<div class="card">
+<h2>VAT control account</h2><p class="sub">Use a positive opening balance for a VAT liability (credit balance), and a negative opening balance for a VAT receivable/refund (debit balance). The same sign convention is used for the closing balance.</p>
+<div class="grid">
+<div class="field"><label for="openingVat">Opening VAT control balance (R)</label><input id="openingVat" type="number" step="0.01" value="0"><small>Positive = credit / payable; negative = debit / receivable.</small></div>
+<div class="field"><label for="controlOutput">Output VAT for period (R)</label><input id="controlOutput" type="number" min="0" step="0.01" value="15000"></div>
+<div class="field"><label for="controlInput">Input VAT for period (R)</label><input id="controlInput" type="number" min="0" step="0.01" value="9200"></div>
+<div class="field"><label for="controlAdjust">Net VAT adjustments (R)</label><input id="controlAdjust" type="number" step="0.01" value="250"></div>
+<div class="field"><label for="vatPaid">VAT payments made to SARS (R)</label><input id="vatPaid" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="vatRefund">VAT refunds received from SARS (R)</label><input id="vatRefund" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<div class="actions"><button class="btn" id="controlBtn">Prepare control account</button><button class="btn secondary" id="controlReset">Load example</button></div>
+<div class="result" id="controlResult" aria-live="polite"></div>
+</div>
+<div class="card"><h2>Typical VAT journal entries</h2><p class="sub">These are simplified illustrations. The exact accounts and entries depend on the transaction and the accounting system used.</p>
+<div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Credit sale (VAT-exclusive R1,000 at 15%)</td><td>Trade receivables R1,150</td><td>Sales R1,000; Output VAT R150</td></tr>
+<tr><td>Qualifying credit purchase (VAT-exclusive R500 at 15%)</td><td>Expense/asset R500; Input VAT R75</td><td>Trade payables R575</td></tr>
+<tr><td>Pay VAT liability to SARS</td><td>VAT control</td><td>Bank</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<div class="actions"><button class="btn secondary" onclick="window.print()">Print / save as PDF</button></div>
+</main><footer>Online Accounting Calculator · Educational use · Always check the requirements of your accounting question.</footer>
+<script>
+const money=n=>'R '+Number(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=id=>Number(document.getElementById(id).value);
+const show=(id,html)=>{const el=document.getElementById(id);el.innerHTML=html;el.classList.add('show')};
+const hide=id=>document.getElementById(id).classList.remove('show');
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab));
+}));
+document.getElementById('convertBtn').addEventListener('click',()=>{
+ const a=num('amount'),r=num('rate'),mode=document.getElementById('conversionMode').value;
+ if(!Number.isFinite(a)||a<0||!Number.isFinite(r)||r<0||r>100){alert('Enter a non-negative amount and a VAT rate between 0% and 100%.');return}
+ const base=mode==='exclusive'?a:a/(1+r/100),vat=mode==='exclusive'?a*r/100:a-base,total=base+vat;
+ show('convertResult',`<h3>Calculation result</h3><div class="big">${money(total)}</div><div class="rows"><span>VAT-exclusive amount</span><strong>${money(base)}</strong><span>VAT (${r.toFixed(2)}%)</span><strong>${money(vat)}</strong><span>VAT-inclusive amount</span><strong>${money(total)}</strong></div><p class="steps">Working: ${mode==='exclusive'?'VAT = exclusive amount × rate; inclusive amount = exclusive amount + VAT.':'Exclusive amount = inclusive amount ÷ (1 + rate); VAT = inclusive amount − exclusive amount.'}</p>`);
+});
+document.getElementById('convertReset').addEventListener('click',()=>{document.getElementById('conversionMode').value='exclusive';document.getElementById('rate').value=15;document.getElementById('amount').value=1150;hide('convertResult')});
+document.getElementById('returnBtn').addEventListener('click',()=>{
+ const o=num('outputVat'),i=num('inputVat'),a=num('returnAdjust');
+ if([o,i,a].some(x=>!Number.isFinite(x))||o<0||i<0){alert('Output VAT and input VAT must be zero or more. Adjustments may be positive or negative.');return}
+ const net=o-i+a,period=document.getElementById('period').value.trim();
+ const outcome=net>=0?'VAT payable to SARS':'VAT refund / receivable position';
+ show('returnResult',`<h3>VAT return summary ${period?'· '+period:''}</h3><div class="big">${money(Math.abs(net))}</div><p><strong>${outcome}</strong></p><div class="rows"><span>Output VAT</span><strong>${money(o)}</strong><span>Less: claimable input VAT</span><strong>(${money(i)})</strong><span>Add / (less): adjustments</span><strong>${money(a)}</strong><span><b>Net VAT position</b></span><strong>${net>=0?money(net):'('+money(-net)+')'}</strong></div><p class="steps">Working: Output VAT − claimable input VAT + net adjustments = ${money(net)}. ${net>=0?'A positive result is a net liability.':'A negative result is a net receivable/refund position.'}</p>`);
+});
+document.getElementById('returnReset').addEventListener('click',()=>{document.getElementById('outputVat').value=15000;document.getElementById('inputVat').value=9200;document.getElementById('returnAdjust').value=250;document.getElementById('period').value='';hide('returnResult')});
+document.getElementById('controlBtn').addEventListener('click',()=>{
+ const opening=num('openingVat'),o=num('controlOutput'),i=num('controlInput'),a=num('controlAdjust'),p=num('vatPaid'),f=num('vatRefund');
+ if([opening,o,i,a,p,f].some(x=>!Number.isFinite(x))||o<0||i<0||p<0||f<0){alert('Check your entries. VAT, payments and refunds must be valid amounts; opening balance and adjustments may be negative.');return}
+ const closing=opening+o-i+a-p-f;
+ const label=closing>0?'Credit balance — VAT payable':closing<0?'Debit balance — VAT receivable':'Nil balance';
+ const abs=money(Math.abs(closing));
+ show('controlResult',`<h3>VAT control account</h3><div class="big">${abs}</div><p><strong>${label}</strong></p><div class="rows"><span>Opening balance (credit positive)</span><strong>${money(opening)}</strong><span>Add: output VAT</span><strong>${money(o)}</strong><span>Less: input VAT</span><strong>(${money(i)})</strong><span>Add / (less): adjustments</span><strong>${money(a)}</strong><span>Less: payments to SARS</span><strong>(${money(p)})</strong><span>Less: refunds received</span><strong>(${money(f)})</strong><span><b>Closing balance (credit positive)</b></span><strong>${closing<0?'('+abs+')':abs}</strong></div><p class="steps">Account logic: closing balance = opening balance + output VAT − input VAT + adjustments − payments − refunds. A positive balance is a credit liability; a negative balance is a debit receivable.</p><p class="steps"><b>Settlement entry when paying SARS:</b> Debit VAT control ${money(p)}; Credit Bank ${money(p)}.</p>`);
+});
+document.getElementById('controlReset').addEventListener('click',()=>{document.getElementById('openingVat').value=0;document.getElementById('controlOutput').value=15000;document.getElementById('controlInput').value=9200;document.getElementById('controlAdjust').value=250;document.getElementById('vatPaid').value=0;document.getElementById('vatRefund').value=0;hide('controlResult')});
+</script></body></html>

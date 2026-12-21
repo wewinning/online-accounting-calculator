@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit and Loss Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#123f34;--bg:#f5f7f5;--line:#dce5df;--muted:#63736b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#20332b;line-height:1.55}
+header{background:var(--green);color:white;padding:22px max(5%,calc((100% - 1100px)/2))}header a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:1000px;margin:35px auto;padding:0 20px}.intro{margin-bottom:25px}.intro h1{color:var(--dark);margin-bottom:6px}.intro p{color:var(--muted);margin-top:0}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0;box-shadow:0 4px 16px #173d2b0a}
+h2{font-size:1.2rem;color:var(--dark);margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:block;font-weight:600;font-size:.93rem}input{width:100%;padding:12px;margin-top:6px;border:1px solid #cbd8d0;border-radius:8px;font-size:1rem}input:focus{outline:2px solid #9ac7b6;border-color:var(--green)}
+small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+button{background:var(--green);color:white;border:0;padding:13px 20px;border-radius:9px;font-size:1rem;font-weight:bold;cursor:pointer;margin-top:20px}button:hover{background:var(--dark)}.secondary{background:#e8f0eb;color:var(--dark);margin-left:8px}
+.error{color:#a12e2e;font-weight:600;margin-top:12px}
+.results{display:none}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.metric{background:#f1f6f2;padding:16px;border-radius:10px}.metric span{display:block;color:var(--muted);font-size:.85rem}.metric strong{font-size:1.35rem;color:var(--dark)}
+table{width:100%;border-collapse:collapse}td{padding:11px 8px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.total td{font-weight:bold;color:var(--dark);border-top:2px solid var(--green)}
+.note{background:#f1f6f2;padding:14px;border-radius:9px;color:#385548}
+@media(max-width:650px){.fields,.summary{grid-template-columns:1fr}.panel{padding:18px}main{margin-top:22px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<section class="intro"><h1>Profit and Loss Calculator</h1><p>Prepare a simple trading and profit or loss calculation, with each step explained.</p></section>
+<section class="panel">
+<h2>1. Enter your amounts</h2>
+<div class="fields">
+<label>Sales (R)<input id="sales" type="number" min="0" step="0.01" value="100000"></label>
+<label>Sales returns (R)<input id="salesReturns" type="number" min="0" step="0.01" value="2000"></label>
+<label>Opening inventory (R)<input id="opening" type="number" min="0" step="0.01" value="15000"></label>
+<label>Purchases (R)<input id="purchases" type="number" min="0" step="0.01" value="40000"></label>
+<label>Purchase returns (R)<input id="purchaseReturns" type="number" min="0" step="0.01" value="1500"></label>
+<label>Carriage inwards (R)<input id="carriage" type="number" min="0" step="0.01" value="1000"></label>
+<label>Closing inventory (R)<input id="closing" type="number" min="0" step="0.01" value="12000"></label>
+<label>Other income (R)<input id="otherIncome" type="number" min="0" step="0.01" value="2500"></label>
+<label>Operating expenses (R)<input id="expenses" type="number" min="0" step="0.01" value="18000"></label>
+</div>
+<button onclick="calculate()">Calculate profit or loss</button><button class="secondary" onclick="resetForm()">Reset</button>
+<div id="error" class="error" role="alert"></div>
+</section>
+<section class="panel results" id="results" aria-live="polite">
+<h2>2. Your results</h2>
+<div class="summary">
+<div class="metric"><span>Net sales</span><strong id="netSales">R0.00</strong></div>
+<div class="metric"><span>Gross profit / (loss)</span><strong id="grossProfit">R0.00</strong></div>
+<div class="metric"><span>Net profit / (loss)</span><strong id="netProfit">R0.00</strong></div>
+</div>
+<h2>3. Calculation workings</h2>
+<table>
+<tr><td>Sales</td><td id="wSales"></td></tr>
+<tr><td>Less: Sales returns</td><td id="wSalesReturns"></td></tr>
+<tr class="total"><td>Net sales</td><td id="wNetSales"></td></tr>
+<tr><td>Opening inventory</td><td id="wOpening"></td></tr>
+<tr><td>Purchases</td><td id="wPurchases"></td></tr>
+<tr><td>Less: Purchase returns</td><td id="wPurchaseReturns"></td></tr>
+<tr><td>Add: Carriage inwards</td><td id="wCarriage"></td></tr>
+<tr class="total"><td>Cost of goods available for sale</td><td id="wAvailable"></td></tr>
+<tr><td>Less: Closing inventory</td><td id="wClosing"></td></tr>
+<tr class="total"><td>Cost of sales</td><td id="wCostSales"></td></tr>
+<tr class="total"><td>Gross profit / (loss)</td><td id="wGross"></td></tr>
+<tr><td>Add: Other income</td><td id="wOtherIncome"></td></tr>
+<tr><td>Less: Operating expenses</td><td id="wExpenses"></td></tr>
+<tr class="total"><td>Net profit / (loss)</td><td id="wNet"></td></tr>
+</table>
+<p class="note" id="explanation"></p>
+</section>
+</main>
+<script>
+const ids=['sales','salesReturns','opening','purchases','purchaseReturns','carriage','closing','otherIncome','expenses'];
+const money=n=>'R'+n.toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calculate(){
+ const v={};let invalid=[];
+ ids.forEach(id=>{const el=document.getElementById(id),n=Number(el.value);if(el.value.trim()===''||!Number.isFinite(n)||n<0)invalid.push(el.previousSibling?.textContent||id);v[id]=n;});
+ const error=document.getElementById('error');if(invalid.length){error.textContent='Please enter valid amounts of zero or more in every field.';document.getElementById('results').style.display='none';return;}
+ const netSales=v.sales-v.salesReturns;
+ const netPurchases=v.purchases-v.purchaseReturns;
+ const available=v.opening+netPurchases+v.carriage;
+ const costSales=available-v.closing;
+ const gross=netSales-costSales;
+ const net=gross+v.otherIncome-v.expenses;
+ if(netSales<0||netPurchases<0||costSales<0){error.textContent='Please check your figures: returns cannot exceed the related sales or purchases, and closing inventory cannot exceed cost of goods available for sale.';document.getElementById('results').style.display='none';return;}
+ error.textContent='';
+ const set=(id,n)=>document.getElementById(id).textContent=money(n);
+ set('netSales',netSales);set('grossProfit',gross);set('netProfit',net);
+ [['wSales',v.sales],['wSalesReturns',-v.salesReturns],['wNetSales',netSales],['wOpening',v.opening],['wPurchases',v.purchases],['wPurchaseReturns',-v.purchaseReturns],['wCarriage',v.carriage],['wAvailable',available],['wClosing',-v.closing],['wCostSales',costSales],['wGross',gross],['wOtherIncome',v.otherIncome],['wExpenses',-v.expenses],['wNet',net]].forEach(([id,n])=>set(id,n));
+ const label=n=>n>=0?'profit':'loss';
+ document.getElementById('explanation').textContent='Net sales are sales less sales returns. Cost of sales is opening inventory plus net purchases and carriage inwards, less closing inventory. Gross '+label(gross)+' is net sales less cost of sales. Net '+label(net)+' is gross profit or loss plus other income, less operating expenses.';
+ document.getElementById('results').style.display='block';
+}
+function resetForm(){ids.forEach(id=>document.getElementById(id).value='0');document.getElementById('results').style.display='none';document.getElementById('error').textContent='';}
+calculate();
+</script>
+</body>
+</html>

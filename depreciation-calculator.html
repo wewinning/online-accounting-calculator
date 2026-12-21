@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depreciation Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#718078;--line:#e3ebe6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg)}
+header{background:#fff;padding:20px 7%;border-bottom:1px solid var(--line)}
+header a{color:var(--green);text-decoration:none;font-weight:bold}
+main{max-width:920px;margin:45px auto;padding:0 18px}
+h1{font-size:34px;margin:0 0 10px}
+.subtitle{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:14px;font-weight:bold;margin:0 0 8px}
+input,select{width:100%;padding:13px;border:1px solid #d8e3dc;border-radius:8px;font-size:16px;background:#fff;color:var(--dark)}
+input:focus,select:focus{outline:2px solid #b8d8ca;border-color:var(--green)}
+.field{margin-bottom:18px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:14px 20px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.94)}
+.calculate{width:100%;margin-top:4px}
+.error{color:#b42318;font-size:14px;margin-top:12px}
+.results{display:none;margin-top:24px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{background:#f2f8f4;border-radius:10px;padding:16px}
+.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.metric strong{font-size:19px;color:var(--green);overflow-wrap:anywhere}
+h2{font-size:21px;margin:26px 0 14px}
+.working{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:18px;line-height:1.7;font-size:14px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f5f8f6;color:#52635b}
+th:first-child,td:first-child{text-align:left}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr}.panel{padding:19px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+  <h1>Depreciation Calculator</h1>
+  <p class="subtitle">Calculate depreciation using the straight-line or diminishing-balance method. View the annual depreciation expense and carrying amount over the asset's useful life.</p>
+
+  <section class="panel">
+    <div class="grid">
+      <div class="field">
+        <label for="cost">Asset cost (R)</label>
+        <input id="cost" type="number" min="0" step="0.01" placeholder="e.g. 100000">
+      </div>
+      <div class="field">
+        <label for="residual">Residual value (R)</label>
+        <input id="residual" type="number" min="0" step="0.01" value="0">
+      </div>
+      <div class="field">
+        <label for="life">Useful life (years)</label>
+        <input id="life" type="number" min="1" max="100" step="1" placeholder="e.g. 5">
+      </div>
+      <div class="field">
+        <label for="method">Depreciation method</label>
+        <select id="method">
+          <option value="straight">Straight-line</option>
+          <option value="reducing">Diminishing / reducing balance</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" id="rateField" style="display:none">
+      <label for="rate">Annual diminishing-balance rate (%)</label>
+      <input id="rate" type="number" min="0.01" max="100" step="0.01" value="20">
+      <div class="hint">Enter the annual rate given in your question. Depreciation is calculated on the opening carrying amount and capped at the residual value.</div>
+    </div>
+    <button class="calculate" onclick="calculateDepreciation()">Calculate depreciation</button>
+    <div class="error" id="error" role="alert"></div>
+
+    <div class="results" id="results">
+      <div class="summary">
+        <div class="metric"><span>Annual depreciation (year 1)</span><strong id="yearOne">—</strong></div>
+        <div class="metric"><span>Total depreciation over period</span><strong id="totalDep">—</strong></div>
+        <div class="metric"><span>Closing carrying amount</span><strong id="closing">—</strong></div>
+      </div>
+      <h2>Calculation workings</h2>
+      <div class="working" id="working"></div>
+      <h2>Depreciation schedule</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Opening carrying amount</th><th>Depreciation expense</th><th>Accumulated depreciation</th><th>Closing carrying amount</th></tr></thead>
+          <tbody id="schedule"></tbody>
+        </table>
+      </div>
+      <p class="note">Amounts are rounded to two decimal places for display. Calculations use the unrounded values internally. This is a learning tool; follow the accounting policy and assumptions stated in your question.</p>
+    </div>
+  </section>
+</main>
+<footer>Online Accounting Calculator · Student Edition</footer>
+<script>
+const methodSelect = document.getElementById("method");
+methodSelect.addEventListener("change", () => {
+  document.getElementById("rateField").style.display =
+    methodSelect.value === "reducing" ? "block" : "none";
+  document.getElementById("results").style.display = "none";
+  document.getElementById("error").textContent = "";
+});
+function money(value) {
+  return "R " + value.toLocaleString("en-ZA", {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function calculateDepreciation() {
+  const cost = Number(document.getElementById("cost").value);
+  const residual = Number(document.getElementById("residual").value);
+  const life = Number(document.getElementById("life").value);
+  const method = methodSelect.value;
+  const rate = Number(document.getElementById("rate").value);
+  const error = document.getElementById("error");
+  const results = document.getElementById("results");
+  error.textContent = "";
+  results.style.display = "none";
+
+  if (document.getElementById("cost").value.trim() === "" || !Number.isFinite(cost) || cost <= 0) {
+    error.textContent = "Enter an asset cost greater than zero."; return;
+  }
+  if (document.getElementById("residual").value.trim() === "" || !Number.isFinite(residual) || residual < 0 || residual > cost) {
+    error.textContent = "Residual value must be zero or more, and cannot exceed asset cost."; return;
+  }
+  if (document.getElementById("life").value.trim() === "" || !Number.isInteger(life) || life < 1 || life > 100) {
+    error.textContent = "Enter a whole-number useful life between 1 and 100 years."; return;
+  }
+  if (method === "reducing" && (!Number.isFinite(rate) || rate <= 0 || rate > 100)) {
+    error.textContent = "Enter a diminishing-balance rate greater than 0% and no more than 100%."; return;
+  }
+
+  let carrying = cost;
+  let accumulated = 0;
+  const rows = [];
+  const annualStraight = (cost - residual) / life;
+
+  for (let year = 1; year <= life; year++) {
+    const opening = carrying;
+    let expense = method === "straight" ? annualStraight : opening * rate / 100;
+    expense = Math.max(0, Math.min(expense, opening - residual));
+    accumulated += expense;
+    carrying = Math.max(residual, opening - expense);
+    rows.push({year, opening, expense, accumulated, closing: carrying});
+  }
+
+  const totalDep = cost - carrying;
+  document.getElementById("yearOne").textContent = money(rows[0].expense);
+  document.getElementById("totalDep").textContent = money(totalDep);
+  document.getElementById("closing").textContent = money(carrying);
+
+  let explanation;
+  if (method === "straight") {
+    explanation = "<strong>Straight-line formula:</strong><br>Annual depreciation = (Cost − Residual value) ÷ Useful life<br>= (" + money(cost) + " − " + money(residual) + ") ÷ " + life + "<br>= <strong>" + money(annualStraight) + " per year</strong>.";
+  } else {
+    explanation = "<strong>Diminishing-balance formula:</strong><br>Depreciation for each year = Opening carrying amount × " + rate + "%<br>Year 1 = " + money(cost) + " × " + rate + "% = <strong>" + money(rows[0].expense) + "</strong>.<br>The same rate is applied to each year's opening carrying amount. Depreciation is capped so the carrying amount does not fall below the residual value.";
+  }
+  document.getElementById("working").innerHTML = explanation;
+  document.getElementById("schedule").innerHTML = rows.map(row =>
+    "<tr><td>" + row.year + "</td><td>" + money(row.opening) + "</td><td>" + money(row.expense) + "</td><td>" + money(row.accumulated) + "</td><td>" + money(row.closing) + "</td></tr>"
+  ).join("");
+  results.style.display = "block";
+}
+</script>
+</body>
+</html>

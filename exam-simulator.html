@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Attempt a timed, university-level Financial Accounting practice examination with automatic marking and worked solutions.">
+<title>Financial Accounting Exam Simulator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--green-dark:#10513f;--dark:#17352d;--muted:#718078;--light:#f5f8f6;--line:#e3ebe5;--white:#fff;--red:#a83b3b;--amber:#8a5a12}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:#f7f9f7;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:5}.logo{font-weight:800;color:var(--green);text-decoration:none}.back{color:var(--green);font-size:14px;text-decoration:none;font-weight:bold}
+main{max-width:1050px;margin:34px auto;padding:0 20px 60px}.intro,.panel,.question,.result{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:1px;color:var(--green)}h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:9px 0 12px}.intro p{color:var(--muted);max-width:760px;margin:0}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{background:var(--light);border:1px solid var(--line);padding:7px 11px;border-radius:20px;font-size:13px;font-weight:bold}.notice{background:#fff9ed;border:1px solid #f0dfb9;border-radius:10px;padding:13px 15px;color:#6d501e;font-size:13px;margin-top:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:8px;background:var(--green);color:#fff;padding:12px 18px;font-weight:bold;cursor:pointer}.btn:hover{background:var(--green-dark)}.btn.secondary{background:#edf3ef;color:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.exambar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.timer.warning{color:var(--red)}.progress{height:8px;background:#edf2ee;border-radius:10px;overflow:hidden;margin-top:12px}.progress>div{height:100%;width:0;background:var(--green);transition:width .2s}
+h2{font-size:21px;margin:0 0 10px}.scenario{background:var(--light);border-radius:10px;padding:18px;margin-top:18px}.scenario h2{font-size:17px}.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;margin-top:12px}.data-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #e5ece7;font-size:14px}.data-row strong{font-variant-numeric:tabular-nums}
+.section-label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.section-label span{font-size:12px;color:var(--muted);font-weight:bold}.question{padding:20px 22px}.qhead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.qtitle{font-weight:bold;margin:0 0 8px}.marks{white-space:nowrap;font-size:12px;font-weight:bold;color:var(--green);background:#edf5f0;border-radius:20px;padding:5px 9px}.qbody{font-size:14px;color:#4e6057;margin-bottom:13px}.answer{width:100%;max-width:350px;border:1px solid #ccd9d0;border-radius:8px;padding:11px;font-size:15px}.answer:focus{outline:2px solid #b7d4c3;border-color:var(--green)}.answer:disabled{background:#f4f6f4;color:#66736c}.journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}.journal-grid label{font-size:12px;color:var(--muted);font-weight:bold;display:grid;gap:5px}.journal-grid select,.journal-grid input{width:100%;border:1px solid #ccd9d0;border-radius:8px;padding:10px;background:#fff;font-size:14px;min-width:0}
+.feedback{display:none;margin-top:14px;padding:13px;border-radius:9px;font-size:13px}.feedback.show{display:block}.feedback.correct{background:#edf7f0;border:1px solid #cde5d4}.feedback.incorrect{background:#fff1f0;border:1px solid #efceca}.feedback strong{display:block;margin-bottom:4px}.result{display:none}.result.show{display:block}.score{font-size:40px;font-weight:800;color:var(--green);margin:8px 0}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.result-stat{background:var(--light);padding:13px;border-radius:9px}.result-stat small{display:block;color:var(--muted);font-size:12px}.result-stat strong{font-size:20px}.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:650px){header{padding:14px 5%}main{padding:0 13px 40px;margin:20px auto}.intro,.panel{padding:19px}.data-grid{grid-template-columns:1fr}.journal-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}.qhead{gap:8px}.question{padding:17px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">◈ Online Accounting Calculator</a><a class="back" href="index.html">← Back to tools</a></header>
+<main>
+<section class="intro">
+<div class="eyebrow">UNIVERSITY-LEVEL PRACTICE</div>
+<h1>Financial Accounting Exam Simulator</h1>
+<p>Put your accounting knowledge to the test with a timed, integrated case study. Work through the requirements, submit your paper and review your mark with explanations.</p>
+<div class="meta"><span class="pill">⏱ 60 minutes</span><span class="pill">✍️ 50 marks</span><span class="pill">📘 Financial Accounting</span><span class="pill">🎓 Intermediate</span></div>
+<div class="notice"><strong>Important:</strong> This is an original educational practice paper, not an official UNISA examination. Numerical answers are automatically marked using exact or rounded values. Journal-entry questions award marks for the selected accounts and amount.</div>
+</section>
+<section class="panel" id="startPanel">
+<h2>Before you begin</h2>
+<p class="muted">Read the case study carefully. You may use a calculator and rough paper. Your timer starts when you select “Start examination”. You can submit early, but the paper will be submitted automatically when time runs out.</p>
+<div class="actions"><button class="btn" id="startBtn">Start examination</button></div>
+</section>
+<section class="panel" id="examPanel" hidden>
+<div class="exambar"><div><div class="eyebrow">TIME REMAINING</div><div class="timer" id="timer">60:00</div></div><div><strong id="answeredCount">0 of 12 answered</strong><div class="muted">Answer every requirement before submitting.</div></div></div>
+<div class="progress"><div id="progressFill"></div></div>
+<div class="scenario">
+<h2>Case study: Umzi Traders</h2>
+<p style="font-size:14px;margin:0">Umzi Traders is a sole trader operating in South Africa. The following information relates to the financial year ended 28 February 2026. Unless stated otherwise, all amounts are in South African rand (R). Ignore income tax and assume the business is a going concern.</p>
+<div class="data-grid">
+<div class="data-row"><span>Sales revenue</span><strong>R420,000</strong></div>
+<div class="data-row"><span>Opening inventory</span><strong>R48,000</strong></div>
+<div class="data-row"><span>Purchases</span><strong>R220,000</strong></div>
+<div class="data-row"><span>Purchase returns</span><strong>R8,000</strong></div>
+<div class="data-row"><span>Carriage inwards</span><strong>R6,000</strong></div>
+<div class="data-row"><span>Closing inventory</span><strong>R55,000</strong></div>
+<div class="data-row"><span>Operating expenses before adjustments</span><strong>R86,000</strong></div>
+<div class="data-row"><span>Insurance included in expenses</span><strong>R12,000</strong></div>
+<div class="data-row"><span>Prepaid insurance at year-end</span><strong>R3,000</strong></div>
+<div class="data-row"><span>Accrued salaries at year-end</span><strong>R4,500</strong></div>
+<div class="data-row"><span>Depreciation for the year</span><strong>R18,000</strong></div>
+<div class="data-row"><span>Opening allowance for doubtful debts</span><strong>R2,000</strong></div>
+<div class="data-row"><span>Required closing allowance</span><strong>R3,200</strong></div>
+<div class="data-row"><span>Other income</span><strong>R2,500</strong></div>
+<div class="data-row"><span>Opening capital</span><strong>R69,500</strong></div>
+<div class="data-row"><span>Drawings</span><strong>R18,000</strong></div>
+<div class="data-row"><span>Property, plant and equipment (carrying amount)</span><strong>R120,000</strong></div>
+<div class="data-row"><span>Trade receivables before allowance</span><strong>R40,000</strong></div>
+<div class="data-row"><span>Bank</span><strong>R28,000</strong></div>
+<div class="data-row"><span>Trade payables</span><strong>R32,000</strong></div>
+<div class="data-row"><span>Long-term loan</span><strong>R50,000</strong></div>
+</div>
+<p class="muted" style="margin:12px 0 0">Additional information: the prepaid insurance is part of the insurance expense already recorded. The accrued salaries and depreciation have not yet been recorded. The allowance for doubtful debts must increase to the required closing balance.</p>
+</div>
+</section>
+<section id="questions" hidden>
+<div class="section-label"><h2>Section A: Calculations and financial statements</h2><span>40 MARKS</span></div>
+<div id="numericQuestions"></div>
+<div class="section-label" style="margin-top:28px"><h2>Section B: Adjusting journal entries</h2><span>10 MARKS</span></div>
+<div id="journalQuestions"></div>
+<div class="actions"><button class="btn" id="submitBtn">Submit examination</button><button class="btn secondary" id="resetBtn">Restart paper</button></div>
+<p class="muted">You can change your answers until you submit. Once submitted, your answers and mark will be locked for review.</p>
+</section>
+<section class="result" id="resultPanel" aria-live="polite">
+<div class="eyebrow">EXAMINATION RESULT</div><h2 id="resultHeading">Your result</h2><div class="score" id="score">0 / 50</div><p id="resultMessage"></p>
+<div class="result-grid"><div class="result-stat"><small>Percentage</small><strong id="percentage">0%</strong></div><div class="result-stat"><small>Correct requirements</small><strong id="correctCount">0 / 12</strong></div><div class="result-stat"><small>Time used</small><strong id="timeUsed">—</strong></div></div>
+<p class="muted">Review each requirement below to see the correct answer and explanation. Numerical questions are marked on an all-or-nothing basis; journal questions award partial marks.</p>
+<div class="actions"><button class="btn" id="tryAgainBtn">Attempt paper again</button><a class="btn secondary" href="practice-centre.html" style="text-decoration:none;display:inline-flex;align-items:center">Go to Practice Centre</a></div>
+</section>
+</main>
+<footer>Online Accounting Calculator · Learn, practise and improve.</footer>
+<script>
+const numeric = [
+{title:"1. Calculate net purchases.",detail:"Calculate purchases after deducting purchase returns. Do not include carriage inwards.",marks:3,answer:212000,unit:"R",work:"R220,000 − R8,000 = R212,000.",explain:"Net purchases are purchases less purchase returns. Carriage inwards is included separately when calculating the cost of inventory sold."},
+{title:"2. Calculate cost of sales.",detail:"Use the periodic inventory formula and include carriage inwards.",marks:4,answer:211000,unit:"R",work:"R48,000 + R212,000 + R6,000 − R55,000 = R211,000.",explain:"Cost of sales = opening inventory + net purchases + carriage inwards − closing inventory."},
+{title:"3. Calculate gross profit.",detail:"Use the sales revenue and your cost of sales calculation.",marks:3,answer:209000,unit:"R",work:"R420,000 − R211,000 = R209,000.",explain:"Gross profit is sales less cost of sales."},
+{title:"4. Determine the adjusted insurance expense.",detail:"The prepaid insurance amount relates to a future accounting period.",marks:3,answer:9000,unit:"R",work:"R12,000 − R3,000 = R9,000.",explain:"The prepaid portion is an asset at year-end and must be removed from the current year's expense."},
+{title:"5. Calculate total adjusted operating expenses.",detail:"Start with R86,000 and account for prepaid insurance, accrued salaries, depreciation and the increase in the allowance for doubtful debts.",marks:4,answer:106700,unit:"R",work:"R86,000 − R3,000 + R4,500 + R18,000 + (R3,200 − R2,000) = R106,700.",explain:"Remove the prepaid insurance, recognise the accrued salaries and depreciation, and recognise the R1,200 increase in the allowance as an expense."},
+{title:"6. Calculate profit for the year.",detail:"Include gross profit, other income and adjusted operating expenses. Ignore income tax.",marks:6,answer:104800,unit:"R",work:"R209,000 + R2,500 − R106,700 = R104,800.",explain:"Profit = gross profit + other income − adjusted operating expenses."},
+{title:"7. Calculate closing owner's capital.",detail:"Use opening capital, profit for the year and drawings.",marks:5,answer:156300,unit:"R",work:"R69,500 + R104,800 − R18,000 = R156,300.",explain:"Closing capital = opening capital + profit − drawings."},
+{title:"8. Calculate total assets at year-end.",detail:"Include PPE, closing inventory, net trade receivables, bank and prepaid insurance. Deduct the closing allowance from receivables.",marks:5,answer:242800,unit:"R",work:"R120,000 + R55,000 + (R40,000 − R3,200) + R28,000 + R3,000 = R242,800.",explain:"Trade receivables are presented net of the allowance. The prepaid insurance is recognised as a current asset."},
+{title:"9. Calculate total liabilities at year-end.",detail:"Include trade payables, accrued salaries and the long-term loan.",marks:5,answer:86500,unit:"R",work:"R32,000 + R4,500 + R50,000 = R86,500.",explain:"Accrued salaries are a current liability because the expense has been incurred but remains unpaid. The loan is a liability."},
+{title:"10. Check the accounting equation.",detail:"Enter the difference: total assets less total liabilities less closing capital. A balanced statement gives zero.",marks:2,answer:0,unit:"R",work:"R242,800 − R86,500 − R156,300 = R0.",explain:"Assets must equal equity plus liabilities. A zero difference means the statement of financial position balances."}
+];
+const accounts=["Select account","Insurance expense","Prepaid insurance","Salaries expense","Accrued salaries","Bank","Trade payables","Depreciation expense","Accumulated depreciation","Allowance for doubtful debts","Bad debts expense","Trade receivables","Inventory"];
+const journals=[
+{title:"11. Record the accrued salaries adjustment.",detail:"Select the debit account, credit account and amount for salaries accrued but not yet paid.",marks:5,debit:"Salaries expense",credit:"Accrued salaries",amount:4500,work:"Dr Salaries expense R4,500; Cr Accrued salaries R4,500.",explain:"Recognise the salary expense in the period in which employees performed the work, and recognise the unpaid amount as a liability."},
+{title:"12. Record the prepaid insurance adjustment.",detail:"Select the debit account, credit account and amount for the insurance paid in advance.",marks:5,debit:"Prepaid insurance",credit:"Insurance expense",amount:3000,work:"Dr Prepaid insurance R3,000; Cr Insurance expense R3,000.",explain:"The unused insurance is a future economic benefit. Recognise it as an asset and reduce the current-period expense."}
+];
+let started=false,submitted=false,remaining=3600,interval=null,startedAt=0;
+const $=id=>document.getElementById(id);
+function makeNumeric(){ $("numericQuestions").innerHTML=numeric.map((q,i)=>'<article class="question" data-q="'+i+'"><div class="qhead"><div><p class="qtitle">'+q.title+'</p><div class="qbody">'+q.detail+'</div></div><span class="marks">'+q.marks+' marks</span></div><label class="muted" for="n'+i+'">Answer in rand (R)</label><br><input class="answer numeric-input" id="n'+i+'" type="text" inputmode="decimal" placeholder="Enter amount in rand" autocomplete="off"></article>').join("");
+$("journalQuestions").innerHTML=journals.map((q,i)=>'<article class="question" data-j="'+i+'"><div class="qhead"><div><p class="qtitle">'+q.title+'</p><div class="qbody">'+q.detail+'</div></div><span class="marks">'+q.marks+' marks</span></div><div class="journal-grid"><label>Debit account<select id="jd'+i+'" class="journal-input">'+accountOptions()+'</select></label><label>Credit account<select id="jc'+i+'" class="journal-input">'+accountOptions()+'</select></label><label>Amount (R)<input id="ja'+i+'" class="journal-input" type="text" inputmode="decimal" placeholder="Enter amount"></label></div></article>').join("");
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",updateProgress));
+}
+function accountOptions(){return accounts.map(a=>'<option value="'+a+'">'+a+'</option>').join("")}
+function updateProgress(){let count=0;numeric.forEach((q,i)=>{if($("n"+i).value.trim())count++});journals.forEach((q,i)=>{if($("jd"+i).value!=="Select account"||$("jc"+i).value!=="Select account"||$("ja"+i).value.trim())count++});$("answeredCount").textContent=count+" of 12 answered";$("progressFill").style.width=(count/12*100)+"%"}
+function parseAmount(v){const cleaned=String(v).replace(/[Rr,\s]/g,"");if(cleaned==="")return NaN;return Number(cleaned)}
+function formatTime(seconds){const m=Math.floor(seconds/60),s=seconds%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function start(){if(started)return;started=true;startedAt=Date.now();$("startPanel").hidden=true;$("examPanel").hidden=false;$("questions").hidden=false;makeNumeric();interval=setInterval(()=>{remaining--; $("timer").textContent=formatTime(remaining);if(remaining<=300)$("timer").classList.add("warning");if(remaining<=0)submit(true)},1000)}
+function lockInputs(){document.querySelectorAll("#questions input,#questions select").forEach(el=>el.disabled=true);$("submitBtn").disabled=true}
+function submit(auto=false){if(!started||submitted)return;submitted=true;clearInterval(interval);const elapsed=Math.min(3600,Math.floor((Date.now()-startedAt)/1000));let total=0,correct=0,details=[];
+numeric.forEach((q,i)=>{const val=parseAmount($("n"+i).value),ok=Number.isFinite(val)&&Math.abs(val-q.answer)<0.005;if(ok){total+=q.marks;correct++}details.push({title:q.title,ok,score:ok?q.marks:0,marks:q.marks,answer:"R"+q.answer.toLocaleString("en-ZA"),work:q.work,explain:q.explain,entered:$("n"+i).value||"Not answered",type:"numeric",index:i})});
+journals.forEach((q,i)=>{const d=$("jd"+i).value,c=$("jc"+i).value,a=parseAmount($("ja"+i).value);let score=0;if(d===q.debit)score+=2;if(c===q.credit)score+=2;if(Number.isFinite(a)&&Math.abs(a-q.amount)<0.005)score+=1;if(score===q.marks)correct++;total+=score;details.push({title:q.title,ok:score===q.marks,score,marks:q.marks,answer:q.work,explain:q.explain,entered:(d==="Select account"?"No debit account":d)+" / "+(c==="Select account"?"no credit account":c)+" / "+($("ja"+i).value||"no amount"),type:"journal",index:i})});
+lockInputs();$("resultPanel").classList.add("show");$("score").textContent=total+" / 50";$("percentage").textContent=Math.round(total/50*100)+"%";$("correctCount").textContent=correct+" / 12";$("timeUsed").textContent=formatTime(elapsed);$("resultHeading").textContent=auto?"Time is up — your paper has been submitted":"Your paper has been marked";$("resultMessage").textContent=total>=40?"Excellent work. You have demonstrated a strong grasp of these accounting topics.":total>=30?"Good effort. Review the explanations and practise the areas where you lost marks.":total>=25?"You are making progress. Work through the solutions and attempt the paper again.":"Keep practising. Use the worked explanations to strengthen your understanding before trying again.";
+details.forEach(d=>{const parent=d.type==="numeric"?document.querySelector('[data-q="'+d.index+'"]'):document.querySelector('[data-j="'+d.index+'"]');const fb=document.createElement("div");fb.className="feedback show "+(d.ok?"correct":"incorrect");fb.innerHTML="<strong>"+(d.ok?"Correct — "+d.score+"/"+d.marks+" marks":"Review this answer — "+d.score+"/"+d.marks+" marks")+"</strong><div>Your answer: "+escapeHtml(d.entered)+"</div><div>Expected answer: "+escapeHtml(d.answer)+"</div><div style='margin-top:6px'><b>Working:</b> "+escapeHtml(d.work)+"</div><div style='margin-top:5px'>"+escapeHtml(d.explain)+"</div>";parent.appendChild(fb)});$("resultPanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function reset(){clearInterval(interval);started=false;submitted=false;remaining=3600;startedAt=0;$("timer").textContent="60:00";$("timer").classList.remove("warning");$("startPanel").hidden=false;$("examPanel").hidden=true;$("questions").hidden=true;$("resultPanel").classList.remove("show");$("numericQuestions").innerHTML="";$("journalQuestions").innerHTML="";$("submitBtn").disabled=false;$("answeredCount").textContent="0 of 12 answered";$("progressFill").style.width="0%";window.scrollTo({top:0,behavior:"smooth"})}
+$("startBtn").addEventListener("click",start);$("submitBtn").addEventListener("click",()=>{if(confirm("Submit your examination now? You will not be able to change your answers."))submit(false)});$("resetBtn").addEventListener("click",()=>{if(confirm("Restart the paper? Your current answers will be lost."))reset()});$("tryAgainBtn").addEventListener("click",reset);
+</script>
+</body></html>

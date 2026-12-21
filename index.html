@@ -1,287 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Online Accounting Calculator</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free accounting calculators and study tools for South African high school, college and university students.">
+<title>Online Accounting Calculator | Accounting Study Tools</title>
 <style>
-:root {
-  --green: #176b55;
-  --dark: #17352d;
-  --light: #f5f8f6;
-  --muted: #718078;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--dark);
-  background: white;
-}
-header {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 7%;
-  border-bottom: 1px solid #e9efeb;
-}
-.logo {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--green);
-}
-nav { display: flex; gap: 28px; }
-nav a {
-  text-decoration: none;
-  color: #52635b;
-  font-size: 14px;
-}
-.hero {
-  background: var(--light);
-  padding: 85px 20px 75px;
-  text-align: center;
-}
-.tag {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-h1 {
-  font-size: clamp(34px, 5vw, 55px);
-  line-height: 1.12;
-  max-width: 750px;
-  margin: 20px auto;
-}
-.hero p {
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 610px;
-  margin: 0 auto 30px;
-}
-.search {
-  display: flex;
-  max-width: 570px;
-  margin: auto;
-  background: white;
-  padding: 7px;
-  border: 1px solid #e1e9e4;
-  border-radius: 10px;
-  box-shadow: 0 5px 20px #17352d0b;
-}
-.search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  padding: 12px;
-  font-size: 15px;
-}
-.search button, .primary {
-  background: var(--green);
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  padding: 13px 20px;
-  cursor: pointer;
-}
-section {
-  padding: 65px 7%;
-}
-.section-heading { margin-bottom: 30px; }
-.section-heading h2 { font-size: 29px; margin: 0 0 10px; }
-.section-heading p { color: var(--muted); }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-.tool {
-  border: 1px solid #e7ede9;
-  border-radius: 12px;
-  padding: 25px;
-  transition: .2s;
-}
-.tool:hover {
-  border-color: var(--green);
-  transform: translateY(-3px);
-}
-.tool-icon {
-  font-size: 27px;
-  margin-bottom: 18px;
-}
-.tool h3 { margin: 0 0 10px; font-size: 18px; }
-.tool p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 44px;
-}
-.tool a {
-  color: var(--green);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-}
-.levels {
-  background: var(--light);
-  text-align: center;
-}
-.level-list {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-.level {
-  background: white;
-  border: 1px solid #e5ece7;
-  border-radius: 9px;
-  padding: 18px 28px;
-  font-weight: bold;
-}
-footer {
-  padding: 30px 7%;
-  border-top: 1px solid #e9efeb;
-  color: var(--muted);
-  font-size: 13px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-@media(max-width:750px) {
-  header { padding: 0 5%; }
-  nav { gap: 12px; }
-  nav a { font-size: 12px; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width:500px) {
-  nav a:nth-child(2), nav a:nth-child(3) { display: none; }
-  .grid { grid-template-columns: 1fr; }
-  .hero { padding: 65px 18px; }
-}
-</style>
-</head>
+:root{--green:#176b55;--green-dark:#10513f;--dark:#17352d;--muted:#718078;--light:#f5f8f6;--line:#e5ece7;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:var(--white)}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:800;color:var(--green);white-space:nowrap}nav{display:flex;gap:26px}nav a{font-size:14px;color:#52635b;text-decoration:none}nav a:hover,.tool-link:hover{color:var(--green-dark)}
+.hero{background:var(--light);padding:76px 20px 68px;text-align:center}.tag{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:1.2px}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.12;max-width:790px;margin:18px auto}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:650px;margin:0 auto 28px}
+.search{display:flex;max-width:610px;margin:auto;background:white;padding:7px;border:1px solid #dfe8e2;border-radius:11px;box-shadow:0 7px 22px #17352d0c}.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;font-size:15px}.search button,.button{background:var(--green);color:white;border:0;border-radius:7px;padding:12px 19px;font-weight:bold;cursor:pointer}.search button:hover,.button:hover{background:var(--green-dark)}.search-hint{font-size:12px!important;margin:12px auto 0!important}
+section{padding:58px 7%}.section-head{margin-bottom:25px}.section-head h2{font-size:28px;margin:0 0 9px}.section-head p{margin:0;color:var(--muted);line-height:1.6}.popular{padding-top:42px;padding-bottom:18px}.popular-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.popular-card{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:14px;align-items:flex-start}.popular-icon{font-size:25px}.popular-card h3{font-size:16px;margin:0 0 7px}.popular-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 10px}.popular-card a{color:var(--green);font-size:13px;font-weight:bold;text-decoration:none}
+.catalog{padding-top:42px}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.category{border:1px solid var(--line);border-radius:13px;padding:22px;background:#fff;transition:.18s}.category:hover{border-color:#bdd4c7;box-shadow:0 8px 24px #17352d09}.category-top{display:flex;align-items:center;gap:12px;margin-bottom:9px}.category-icon{width:42px;height:42px;display:grid;place-items:center;background:var(--light);border-radius:10px;font-size:21px}.category h3{font-size:17px;margin:0}.category-desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 15px;min-height:39px}.tool-list{display:grid;gap:0}.tool-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #edf1ee;color:var(--green);font-size:13px;font-weight:bold;text-decoration:none}.tool-link span:last-child{color:#91a198;font-size:16px}.tool-link[hidden]{display:none}.category[hidden]{display:none}.empty{display:none;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:10px;text-align:center}.empty.show{display:block}
+.audience{background:var(--light);text-align:center}.audience .section-head{margin-bottom:20px}.levels{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.level{background:white;border:1px solid var(--line);border-radius:9px;padding:15px 22px;font-weight:bold;font-size:14px}
+.future{padding-top:48px;padding-bottom:58px}.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.future-card{background:#fbfcfb;border:1px dashed #d8e3dc;border-radius:12px;padding:20px}.future-card .icon{font-size:22px}.future-card h3{font-size:16px;margin:10px 0 7px}.future-card p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 10px}.soon{display:inline-block;color:#6f7d75;background:#edf2ee;padding:5px 8px;border-radius:5px;font-size:11px;font-weight:bold}
+footer{padding:26px 7%;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.popular-grid,.future-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{height:auto;min-height:68px;padding:14px 5%;gap:12px}.logo{font-size:16px}nav{gap:12px}nav a{font-size:12px}nav a:last-child{display:none}.hero{padding:60px 18px}.hero p{font-size:15px}.search button{padding:11px 13px}.popular-grid,.catalog-grid,.future-grid{grid-template-columns:1fr}section{padding:44px 5%}.catalog{padding-top:30px}.popular{padding-top:32px}.category-desc{min-height:0}footer{padding:24px 5%}}
+</style></head>
 <body>
-
-<header>
-  <div class="logo">◈ Online Accounting Calculator</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#tools">Accounting Tools</a>
-    <a href="#levels">Students</a>
-  </nav>
-</header>
-
+<header><div class="logo">◈ Online Accounting Calculator</div><nav><a href="#home">Home</a><a href="#tools">Explore tools</a><a href="#students">Students</a></nav></header>
 <main>
-  <div class="hero" id="home">
-    <div class="tag">YOUR ACCOUNTING STUDY COMPANION</div>
-    <h1>Accounting made easier. One calculation at a time.</h1>
-    <p>
-      Calculate, learn and understand accounting.
-      From basic bookkeeping to advanced financial statements,
-      get the help you need throughout your studies.
-    </p>
-    <div class="search">
-      <input id="searchInput" type="search"
-        placeholder="Search accounting tools...">
-      <button onclick="searchTools()">Search</button>
-    </div>
-  </div>
-
-  <section id="tools">
-    <div class="section-heading">
-      <h2>Explore accounting tools</h2>
-      <p>Everything you need to practise and understand accounting.</p>
-    </div>
-
-    <div class="grid" id="toolGrid">
-      <div class="tool">
-        <div class="tool-icon">🧮</div>
-        <h3>Accounting Calculators</h3>
-        <p>Depreciation, VAT, ratios, profit, interest and more.</p>
-        <a href="vat-calculator.html">VAT calculator →</a><br><a href="vat-tax-suite.html">VAT accounting suite →</a><br><a href="depreciation-calculator.html">Depreciation calculator →</a><br><a href="ppe-disposal-calculator.html">PPE disposal calculator →</a><br><a href="bank-reconciliation-calculator.html">Bank reconciliation calculator →</a><br><a href="statement-of-cash-flows.html">Statement of cash flows calculator →</a><br><a href="accounts-receivable-payable.html">Accounts receivable & payable calculator →</a><br><a href="profit-loss-calculator.html">Profit and loss calculator →</a><br><a href="inventory-cost-of-sales.html">Inventory & cost of sales calculator →</a><br><a href="trial-balance-financial-statements.html">Advanced trial balance & financial statements →</a>
-      </div>
-      <div class="tool">
-        <div class="tool-icon">📒</div>
-        <h3>Debit & Credit Assistant</h3>
-        <p>Understand journal entries and double-entry bookkeeping.</p>
-        <a href="journal-ledger.html">Open journal & general ledger →</a>
-      </div>
-      <div class="tool">
-        <div class="tool-icon">📊</div>
-        <h3>Financial Statements</h3>
-        <p>Prepare income statements, balance sheets and cash flows.</p>
-        <a href="year-end-adjustments.html">Open year-end adjustments assistant →</a><br><a href="statement-of-changes-in-equity.html">Statement of changes in equity calculator →</a>
-      </div>
-      <div class="tool">
-        <div class="tool-icon">🤖</div>
-        <h3>Ask Accounting AI</h3>
-        <p>Ask accounting questions and receive step-by-step explanations.</p>
-        <a href="#tools">Ask a question →</a>
-      </div>
-      <div class="tool">
-        <div class="tool-icon">📝</div>
-        <h3>Practice Questions</h3>
-        <p>Test your knowledge with exercises and interactive quizzes.</p>
-        <a href="#tools">Start practising →</a>
-      </div>
-      <div class="tool">
-        <div class="tool-icon">🎓</div>
-        <h3>Learn Accounting</h3>
-        <p>Learn accounting concepts from beginner to advanced level.</p>
-        <a href="#tools">Start learning →</a>
-      </div>
-    </div>
-    <p id="noResults" style="display:none;color:#718078">
-      No matching tools found. Try another search.
-    </p>
-  </section>
-
-  <section class="levels" id="levels">
-    <div class="section-heading">
-      <h2>Accounting for every student</h2>
-      <p>Wherever you are in your accounting journey, there's a place for you.</p>
-    </div>
-    <div class="level-list">
-      <div class="level">High School</div>
-      <div class="level">College</div>
-      <div class="level">University</div>
-      <div class="level">Professional Studies</div>
-    </div>
-  </section>
+<div class="hero" id="home"><div class="tag">YOUR ACCOUNTING STUDY COMPANION</div><h1>Understand accounting. One step at a time.</h1><p>Free tools to calculate, practise and learn — from your first bookkeeping exercise to advanced university-level financial accounting.</p>
+<div class="search"><input id="searchInput" type="search" placeholder="Search VAT, depreciation, cash flow..." aria-label="Search accounting tools"><button id="searchButton">Search tools</button></div><p class="search-hint">Try searching for a topic, calculation or accounting process.</p></div>
+<section class="popular"><div class="section-head"><h2>Get started with popular tools</h2><p>Quick access to some of the most-used accounting study tools.</p></div><div class="popular-grid">
+<div class="popular-card"><div class="popular-icon">🧾</div><div><h3>VAT calculator</h3><p>Convert between VAT-inclusive and VAT-exclusive amounts.</p><a href="vat-calculator.html">Open calculator →</a></div></div>
+<div class="popular-card"><div class="popular-icon">📉</div><div><h3>Depreciation calculator</h3><p>Work with straight-line and reducing-balance depreciation.</p><a href="depreciation-calculator.html">Open calculator →</a></div></div>
+<div class="popular-card"><div class="popular-icon">📊</div><div><h3>Trial balance & statements</h3><p>Build adjusted trial balances and draft financial statements.</p><a href="trial-balance-financial-statements.html">Open tool →</a></div></div>
+</div></section>
+<section class="catalog" id="tools"><div class="section-head"><h2>Explore accounting tools</h2><p>Choose a subject area to find the calculator or accounting workflow you need.</p></div>
+<div class="catalog-grid" id="catalogGrid">
+<article class="category"><div class="category-top"><div class="category-icon">📚</div><h3>Core accounting & bookkeeping</h3></div><p class="category-desc">Double-entry bookkeeping, journals, ledgers and trial balances.</p><div class="tool-list">
+<a class="tool-link" href="journal-ledger.html"><span>Journal & general ledger</span><span>→</span></a>
+<a class="tool-link" href="trial-balance-financial-statements.html"><span>Advanced trial balance & financial statements</span><span>→</span></a>
+<a class="tool-link" href="year-end-adjustments.html"><span>Year-end adjustments assistant</span><span>→</span></a>
+</div></article>
+<article class="category"><div class="category-top"><div class="category-icon">📈</div><h3>Financial statements</h3></div><p class="category-desc">Calculate performance and prepare key financial statement workings.</p><div class="tool-list">
+<a class="tool-link" href="profit-loss-calculator.html"><span>Profit and loss calculator</span><span>→</span></a>
+<a class="tool-link" href="statement-of-cash-flows.html"><span>Statement of cash flows</span><span>→</span></a>
+<a class="tool-link" href="statement-of-changes-in-equity.html"><span>Statement of changes in equity</span><span>→</span></a>
+</div></article>
+<article class="category"><div class="category-top"><div class="category-icon">🏢</div><h3>Assets & inventory</h3></div><p class="category-desc">Depreciation, disposal of assets, inventory valuation and cost of sales.</p><div class="tool-list">
+<a class="tool-link" href="depreciation-calculator.html"><span>Depreciation calculator</span><span>→</span></a>
+<a class="tool-link" href="ppe-disposal-calculator.html"><span>PPE disposal calculator</span><span>→</span></a>
+<a class="tool-link" href="inventory-cost-of-sales.html"><span>Inventory & cost of sales</span><span>→</span></a>
+</div></article>
+<article class="category"><div class="category-top"><div class="category-icon">💳</div><h3>Cash, debtors & creditors</h3></div><p class="category-desc">Reconcile bank balances and manage receivable and payable accounts.</p><div class="tool-list">
+<a class="tool-link" href="bank-reconciliation-calculator.html"><span>Bank reconciliation calculator</span><span>→</span></a>
+<a class="tool-link" href="accounts-receivable-payable.html"><span>Accounts receivable & payable</span><span>→</span></a>
+</div></article>
+<article class="category"><div class="category-top"><div class="category-icon">🧮</div><h3>VAT & taxation</h3></div><p class="category-desc">Understand VAT calculations, VAT returns and VAT control accounts.</p><div class="tool-list">
+<a class="tool-link" href="vat-calculator.html"><span>VAT calculator</span><span>→</span></a>
+<a class="tool-link" href="vat-tax-suite.html"><span>VAT accounting suite</span><span>→</span></a>
+</div></article>
+</div><p class="empty" id="noResults">No matching tools found. Try another search term.</p></section>
+<section class="audience" id="students"><div class="section-head"><h2>Made for every stage of your studies</h2><p>Start with the basics and build towards more advanced accounting topics.</p></div><div class="levels"><div class="level">High School</div><div class="level">College</div><div class="level">University</div><div class="level">Professional Studies</div></div></section>
+<section class="future"><div class="section-head"><h2>More ways to learn are coming</h2><p>Our next stage is about helping you understand the answers, not just calculate them.</p></div><div class="future-grid">
+<div class="future-card"><div class="icon">🤖</div><h3>Accounting AI tutor</h3><p>Ask questions and work through difficult accounting concepts step by step.</p><span class="soon">COMING SOON</span></div>
+<div class="future-card"><div class="icon">✍️</div><h3>Practice questions</h3><p>Test your knowledge with exercises, worked solutions and exam-style questions.</p><span class="soon">COMING SOON</span></div>
+<div class="future-card"><div class="icon">🎓</div><h3>Learning centre</h3><p>Study notes and practical explanations from beginner to advanced level.</p><span class="soon">COMING SOON</span></div>
+</div></section>
 </main>
-
-<footer>
-  <div><strong>Online Accounting Calculator</strong></div>
-  <div>Making accounting easier for students.</div>
-  <div>© 2026 Online Accounting Calculator</div>
-</footer>
-
+<footer><div><strong>Online Accounting Calculator</strong></div><div>Making accounting easier for students.</div><div>© 2026 Online Accounting Calculator</div></footer>
 <script>
-function searchTools() {
-  const query = document.getElementById("searchInput")
-    .value.toLowerCase().trim();
-  const cards = document.querySelectorAll(".tool");
-  let visible = 0;
-
-  cards.forEach(card => {
-    const matches = card.innerText.toLowerCase().includes(query);
-    card.style.display = matches ? "" : "none";
-    if (matches) visible++;
-  });
-
-  document.getElementById("noResults").style.display =
-    visible === 0 ? "block" : "none";
-}
-
-document.getElementById("searchInput").addEventListener("input", searchTools);
-</script>
-
-</body>
-</html>
+const search=document.getElementById('searchInput');
+function searchTools(){const q=search.value.toLowerCase().trim();let count=0;document.querySelectorAll('.category').forEach(card=>{let matches=0;card.querySelectorAll('.tool-link').forEach(link=>{const show=!q||link.textContent.toLowerCase().includes(q)||card.querySelector('h3').textContent.toLowerCase().includes(q)||card.querySelector('.category-desc').textContent.toLowerCase().includes(q);link.hidden=!show;if(show)matches++});card.hidden=matches===0;if(matches)count+=matches});document.getElementById('noResults').classList.toggle('show',count===0)}
+document.getElementById('searchButton').addEventListener('click',searchTools);search.addEventListener('input',searchTools);search.addEventListener('keydown',e=>{if(e.key==='Enter')searchTools()});
+</script></body></html>

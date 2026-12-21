@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free accounting learning notes, formulas and worked examples for South African students.">
+<title>Accounting Learning Centre | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--deep:#10513f;--dark:#17352d;--muted:#718078;--light:#f5f8f6;--line:#e5ece7}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:#fff}header{height:70px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.logo{font-weight:800;color:var(--green)}header a{color:var(--green);text-decoration:none;font-weight:bold;font-size:14px}.hero{background:var(--light);padding:55px 20px;text-align:center}.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:1px}.hero h1{font-size:clamp(30px,5vw,44px);margin:13px 0}.hero p{max-width:690px;margin:auto;color:var(--muted);line-height:1.7}.wrap{max-width:1120px;margin:auto;padding:38px 22px 70px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:25px}.sidebar{border:1px solid var(--line);border-radius:13px;padding:18px;height:max-content;position:sticky;top:18px}.sidebar h2{font-size:15px;margin:0 0 12px}.topic{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px 10px;border-radius:7px;color:#53645b;cursor:pointer;font-size:13px;line-height:1.4}.topic:hover,.topic.active{background:var(--light);color:var(--green);font-weight:bold}.content{min-width:0}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:17px;flex-wrap:wrap}.toolbar input{flex:1;min-width:180px;padding:12px 13px;border:1px solid var(--line);border-radius:8px;font-size:14px}.count{font-size:12px;color:var(--muted)}.lesson{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,32px);margin-bottom:17px}.lesson h2{font-size:25px;margin:8px 0 10px}.lesson h3{font-size:17px;margin:25px 0 9px}.lesson p,.lesson li{font-size:14px;line-height:1.75;color:#53645b}.lesson ul{padding-left:22px}.tag{display:inline-block;background:var(--light);color:var(--green);border-radius:20px;padding:6px 9px;font-size:11px;font-weight:bold}.formula{background:#f5f8f6;border-left:3px solid var(--green);padding:15px 17px;border-radius:0 8px 8px 0;margin:15px 0;color:var(--dark);font-weight:bold;line-height:1.7}.example{border:1px solid #dce9e0;background:#fbfdfb;border-radius:9px;padding:16px;margin:14px 0}.example strong{color:var(--green)}.example p{margin:7px 0}.warning{background:#fff8ed;border:1px solid #f0dfc3;border-radius:8px;padding:13px 15px;margin:15px 0;color:#705421;font-size:13px;line-height:1.6}.table-wrap{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--light);color:var(--dark)}.lesson[hidden]{display:none}.empty{display:none;text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.empty.show{display:block}.footer-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.footer-links a{color:var(--green);font-weight:bold;text-decoration:none;font-size:13px}.foot{border-top:1px solid var(--line);padding:22px 7%;font-size:12px;color:var(--muted)}
+@media(max-width:760px){header{padding:0 5%}.layout{grid-template-columns:1fr}.sidebar{position:static}.topics{display:grid;grid-template-columns:1fr 1fr;gap:3px}.wrap{padding:25px 15px 50px}.hero{padding:45px 18px}.lesson h2{font-size:22px}}
+</style></head>
+<body>
+<header><div class="logo">◈ Online Accounting Calculator</div><a href="index.html">← Back to home</a></header>
+<section class="hero"><div class="eyebrow">YOUR ACCOUNTING STUDY NOTES</div><h1>Accounting Learning Centre</h1><p>Understand the principles behind the numbers. Explore clear explanations, key formulas, worked examples and common mistakes — from the foundations to advanced financial accounting.</p></section>
+<main class="wrap"><div class="layout">
+<aside class="sidebar"><h2>Browse topics</h2><div class="topics" id="topics">
+<button class="topic active" data-topic="all">All topics</button>
+<button class="topic" data-topic="Foundations">Accounting foundations</button>
+<button class="topic" data-topic="Double entry">Double-entry bookkeeping</button>
+<button class="topic" data-topic="Adjustments">Year-end adjustments</button>
+<button class="topic" data-topic="Inventory">Inventory & cost of sales</button>
+<button class="topic" data-topic="PPE">Property, plant & equipment</button>
+<button class="topic" data-topic="VAT">VAT accounting</button>
+<button class="topic" data-topic="Statements">Financial statements</button>
+<button class="topic" data-topic="Cash flows">Cash flow statements</button>
+</div></aside>
+<div class="content"><div class="toolbar"><input id="search" type="search" placeholder="Search lessons or concepts..." aria-label="Search learning topics"><span class="count" id="count"></span></div>
+<div id="lessons">
+<article class="lesson" data-category="Foundations" data-search="accounting equation assets liabilities equity capital">
+<span class="tag">FOUNDATIONS · BEGINNER</span><h2>The accounting equation</h2>
+<p>The accounting equation is the foundation of double-entry accounting. It shows that the resources controlled by an entity are financed by its owners and by amounts owed to others.</p>
+<div class="formula">Assets = Equity + Liabilities</div>
+<h3>Understand each element</h3><ul><li><strong>Assets:</strong> resources controlled by the business that are expected to provide future economic benefits, such as cash, inventory and equipment.</li><li><strong>Equity:</strong> the residual interest in the assets after deducting liabilities. It includes contributed capital and accumulated results.</li><li><strong>Liabilities:</strong> present obligations of the business, such as loans, trade payables and accrued expenses.</li></ul>
+<div class="example"><strong>Worked example</strong><p>The owner contributes R40,000 cash and the business borrows R10,000 from a bank.</p><p>Assets = R50,000 cash. Equity = R40,000. Liabilities = R10,000.</p><p><strong>Check:</strong> R50,000 = R40,000 + R10,000.</p></div>
+<div class="warning"><strong>Common mistake:</strong> Treating every cash receipt as income. An owner contribution and a loan increase cash, but they are not revenue.</div>
+</article>
+<article class="lesson" data-category="Double entry" data-search="debit credit journals ledger double entry rules">
+<span class="tag">DOUBLE ENTRY · BEGINNER</span><h2>Debits and credits</h2>
+<p>Every transaction has at least two entries. Total debits must equal total credits for each complete journal entry. Debit does not automatically mean increase, and credit does not automatically mean decrease — the effect depends on the account type.</p>
+<div class="table-wrap"><table><thead><tr><th>Account type</th><th>Increase</th><th>Decrease</th></tr></thead><tbody><tr><td>Assets</td><td>Debit</td><td>Credit</td></tr><tr><td>Expenses</td><td>Debit</td><td>Credit</td></tr><tr><td>Drawings / distributions</td><td>Debit</td><td>Credit</td></tr><tr><td>Equity</td><td>Credit</td><td>Debit</td></tr><tr><td>Liabilities</td><td>Credit</td><td>Debit</td></tr><tr><td>Income</td><td>Credit</td><td>Debit</td></tr></tbody></table></div>
+<h3>Worked journal example</h3><div class="example"><strong>Transaction:</strong><p>The business buys stationery for R600 cash.</p><p>Debit Stationery expense R600</p><p>Credit Cash R600</p><p>The expense increases (debit) and cash decreases (credit). Debits = credits = R600.</p></div>
+<div class="warning"><strong>Common mistake:</strong> Recording only one side of a transaction. Always identify which accounts are affected and confirm that the journal balances.</div>
+</article>
+<article class="lesson" data-category="Adjustments" data-search="accrued expenses prepaid expenses accrued income deferred income depreciation bad debts allowance year end adjustments">
+<span class="tag">YEAR-END ADJUSTMENTS · INTERMEDIATE</span><h2>Year-end adjusting entries</h2>
+<p>Adjustments help ensure income and expenses are recognised in the correct reporting period and that assets and liabilities are properly stated at the reporting date.</p>
+<h3>Common adjustment patterns</h3><div class="table-wrap"><table><thead><tr><th>Adjustment</th><th>Debit</th><th>Credit</th></tr></thead><tbody><tr><td>Expense accrued</td><td>Expense</td><td>Accrued expense liability</td></tr><tr><td>Expense prepaid</td><td>Prepayment asset</td><td>Expense</td></tr><tr><td>Income accrued</td><td>Accrued income asset</td><td>Income</td></tr><tr><td>Income received in advance</td><td>Income</td><td>Income received in advance liability</td></tr><tr><td>Depreciation</td><td>Depreciation expense</td><td>Accumulated depreciation</td></tr></tbody></table></div>
+<div class="example"><strong>Worked example: accrued electricity</strong><p>Electricity of R2,800 has been used by year-end but is unpaid.</p><p>Debit Electricity expense R2,800</p><p>Credit Accrued expenses R2,800</p><p>The expense is recognised in the period in which the electricity was consumed. The unpaid amount is a liability at year-end.</p></div>
+<div class="warning"><strong>Common mistake:</strong> Confusing an accrual with a prepayment. An accrual is usually an amount incurred or earned but not yet settled; a prepayment is an amount paid or received before the related expense or income is recognised.</div>
+</article>
+<article class="lesson" data-category="Inventory" data-search="inventory cost of sales fifo weighted average periodic perpetual">
+<span class="tag">INVENTORY · INTERMEDIATE</span><h2>Inventory and cost of sales</h2>
+<p>Inventory is measured using an appropriate cost formula. Common formulas include FIFO and weighted average. The cost formula selected must be applied consistently to inventories with a similar nature and use.</p>
+<div class="formula">Cost of sales = Opening inventory + Net purchases + Other directly attributable costs − Closing inventory</div>
+<h3>FIFO</h3><p>First-in, first-out assumes the earliest purchased units are sold first. Closing inventory therefore generally consists of the most recent purchase layers.</p>
+<h3>Weighted average</h3><div class="formula">Weighted average cost per unit = Total cost of units available ÷ Total units available</div>
+<div class="example"><strong>Worked FIFO example</strong><p>Opening inventory: 10 units at R20. Purchase: 10 units at R25. Units sold: 12.</p><p>Cost of sales = (10 × R20) + (2 × R25) = R200 + R50 = <strong>R250</strong>.</p><p>Closing inventory = 8 units × R25 = <strong>R200</strong>.</p></div>
+<div class="warning"><strong>Common mistake:</strong> Mixing up units and rand values, or using the newest cost layer first under FIFO.</div>
+</article>
+<article class="lesson" data-category="PPE" data-search="property plant equipment ppe depreciation straight line reducing balance carrying amount disposal">
+<span class="tag">NON-CURRENT ASSETS · INTERMEDIATE</span><h2>Property, plant and equipment (PPE)</h2>
+<p>Depreciation allocates the depreciable amount of an asset over its useful life. It is not simply a measure of market value or cash saved for replacement.</p>
+<div class="formula">Depreciable amount = Cost − Residual value</div>
+<div class="formula">Straight-line depreciation per year = (Cost − Residual value) ÷ Useful life</div>
+<div class="example"><strong>Worked example</strong><p>Equipment costs R150,000, has a residual value of R10,000 and a useful life of 7 years.</p><p>Annual depreciation = (R150,000 − R10,000) ÷ 7 = R20,000 per year.</p><p>After two full years, accumulated depreciation is R40,000 and carrying amount is R110,000, assuming no impairment or other movements.</p></div>
+<h3>Disposal</h3><div class="formula">Gain or loss on disposal = Net disposal proceeds − Carrying amount at disposal</div><p>A positive result is a gain; a negative result is a loss. Calculate depreciation up to the date of disposal where required by the applicable policy and facts.</p>
+<div class="warning"><strong>Common mistake:</strong> Comparing proceeds with original cost instead of the carrying amount at the disposal date.</div>
+</article>
+<article class="lesson" data-category="VAT" data-search="vat value added tax input output tax inclusive exclusive south africa 15 percent">
+<span class="tag">VAT ACCOUNTING · INTERMEDIATE</span><h2>Understanding VAT</h2>
+<p>VAT is an indirect tax charged on taxable supplies by VAT vendors. South Africa's standard VAT rate is 15%; specific supplies may be zero-rated, exempt or subject to other rules. Confirm the applicable treatment and current SARS guidance for real transactions.</p>
+<div class="formula">VAT-exclusive amount × 15% = VAT amount</div><div class="formula">VAT-inclusive amount × 15 ÷ 115 = VAT portion</div>
+<div class="example"><strong>Worked example: VAT inclusive</strong><p>A taxable purchase invoice is R2,300 including VAT at 15%.</p><p>VAT = R2,300 × 15/115 = R300.</p><p>VAT-exclusive value = R2,300 − R300 = R2,000.</p></div>
+<h3>Output and input VAT</h3><p><strong>Output VAT</strong> is VAT charged on taxable sales. <strong>Input VAT</strong> is VAT incurred on qualifying business purchases, subject to the rules and documentary requirements for claiming a deduction.</p>
+<div class="formula">Net VAT position (simplified) = Output VAT − Claimable input VAT</div>
+<div class="warning"><strong>Important:</strong> Not every purchase invoice creates a right to claim input VAT. Eligibility, supporting documents, apportionment and special rules may apply. This lesson is educational and is not a substitute for current SARS guidance.</div>
+</article>
+<article class="lesson" data-category="Statements" data-search="financial statements statement profit loss financial position income expenses assets liabilities equity">
+<span class="tag">FINANCIAL STATEMENTS · ADVANCED</span><h2>Preparing the financial statements</h2>
+<p>Financial statements communicate an entity's financial performance and position. For introductory study, focus on how adjusted ledger balances flow into the statements and how the statements connect.</p>
+<h3>Statement of profit or loss</h3><div class="formula">Gross profit = Revenue − Cost of sales</div><div class="formula">Profit for the period = Total income − Total expenses</div>
+<h3>Statement of financial position</h3><div class="formula">Assets = Equity + Liabilities</div><p>Assets and liabilities are presented using appropriate classifications and measurement bases. Equity reflects the residual interest after liabilities are deducted from assets.</p>
+<div class="example"><strong>Simple worked example</strong><p>Revenue R200,000; cost of sales R120,000; operating expenses R45,000; ignore tax and other items.</p><p>Gross profit = R200,000 − R120,000 = R80,000.</p><p>Profit before tax in this simplified example = R80,000 − R45,000 = <strong>R35,000</strong>.</p></div>
+<div class="warning"><strong>Common mistake:</strong> Taking unadjusted balances straight into the statements. Complete relevant year-end adjustments and use the adjusted balances.</div>
+</article>
+<article class="lesson" data-category="Cash flows" data-search="cash flow statement operating investing financing direct indirect method working capital">
+<span class="tag">CASH FLOW STATEMENTS · ADVANCED</span><h2>Statement of cash flows</h2>
+<p>A statement of cash flows explains changes in cash and cash equivalents by classifying cash flows into operating, investing and financing activities. It helps users understand how an entity generates and uses cash.</p>
+<h3>Three activity categories</h3><ul><li><strong>Operating:</strong> principal revenue-producing activities and other activities that are not investing or financing.</li><li><strong>Investing:</strong> acquisition and disposal of long-term assets and investments not included in cash equivalents.</li><li><strong>Financing:</strong> changes in the size and composition of contributed equity and borrowings.</li></ul>
+<h3>Indirect method: key adjustments</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Typical adjustment to profit starting point</th></tr></thead><tbody><tr><td>Depreciation</td><td>Add back (non-cash expense)</td></tr><tr><td>Profit on disposal</td><td>Deduct (investing gain)</td></tr><tr><td>Loss on disposal</td><td>Add back (investing loss)</td></tr><tr><td>Increase in trade receivables</td><td>Deduct</td></tr><tr><td>Decrease in trade receivables</td><td>Add</td></tr><tr><td>Increase in trade payables</td><td>Add</td></tr><tr><td>Decrease in trade payables</td><td>Deduct</td></tr></tbody></table></div>
+<div class="example"><strong>Worked subtotal</strong><p>Profit before tax R80,000; depreciation R9,000; profit on disposal R2,000.</p><p>Before working-capital movements and other required adjustments: R80,000 + R9,000 − R2,000 = <strong>R87,000</strong>.</p></div>
+<div class="warning"><strong>Common mistake:</strong> Adding an increase in receivables. An increase usually means revenue recognised has not yet been collected in cash, so it is deducted in the indirect-method working-capital adjustment.</div>
+</article>
+</div><div class="empty" id="empty">No lessons match that search. Try another keyword.</div>
+<div class="footer-links"><a href="practice-centre.html">Go to Practice Centre →</a><a href="journal-ledger.html">Open Journal & Ledger tool →</a><a href="year-end-adjustments.html">Open Year-end Adjustments tool →</a></div>
+</div></div></main>
+<footer class="foot">Online Accounting Calculator · Educational material for South African students. Always check your prescribed textbook, lecturer guidance and applicable standards or tax rules.</footer>
+<script>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.lesson')],buttons=[...document.querySelectorAll('.topic')];let category='all';
+function filter(){const q=search.value.toLowerCase().trim();let n=0;cards.forEach(card=>{const matchCategory=category==='all'||card.dataset.category===category;const matchText=!q||(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!(matchCategory&&matchText);if(!card.hidden)n++});document.getElementById('count').textContent=n+' lesson'+(n===1?'':'s');document.getElementById('empty').classList.toggle('show',n===0)}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.topic;buttons.forEach(b=>b.classList.toggle('active',b===btn));filter()}));search.addEventListener('input',filter);filter();
+</script></body></html>

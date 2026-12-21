@@ -105,7 +105,7 @@ function calculate(){
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function example(){
- $("cashbook").value=18500;$("bank").value=22000;$("cashType").value="credit";$("bankType").value="credit";
+ $("cashbook").value=18500;$("bank").value=18000;$("cashType").value="credit";$("bankType").value="credit";
  $("cashRows").innerHTML="";$("bankRows").innerHTML="";
  addRow("cashRows","Bank charges","subtract",250);addRow("cashRows","Interest received","add",150);addRow("cashRows","Debit order","subtract",900);
  addRow("bankRows","Deposit not yet credited","add",3000);addRow("bankRows","Unpresented EFT payment","subtract",3500);

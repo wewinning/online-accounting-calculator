@@ -90,11 +90,11 @@ function calculate(){
  let cashAdd=0,cashSub=0,bankAdd=0,bankSub=0;
  cr.forEach(x=>{const n=Number(x.amount);if(x.effect==="add"){cash+=n;cashAdd+=n}else{cash-=n;cashSub+=n}});
  br.forEach(x=>{const n=Number(x.amount);if(x.effect==="add"){bank+=n;bankAdd+=n}else{bank-=n;bankSub+=n}});
- const diff=cash-bank;
- $("adjustedCash").textContent=money(cash);$("adjustedBank").textContent=money(bank);$("difference").textContent=money(diff);
+ const diff=cash-bank,diffLabel=(diff<0?"−":"")+money(Math.abs(diff));
+ $("adjustedCash").textContent=money(cash);$("adjustedBank").textContent=money(bank);$("difference").textContent=diffLabel;
  const status=$("status");
  if(Math.abs(diff)<0.005){status.className="status good";status.textContent="✓ Reconciled: the adjusted balances agree."}
- else{status.className="status bad";status.textContent="Not yet reconciled. The adjusted balances differ by "+money(diff)+". Review omitted items, signs, overdraft selections and possible errors."}
+ else{status.className="status bad";status.textContent="Not yet reconciled. The adjusted balances differ by "+money(Math.abs(diff))+". Review omitted items, signs, overdraft selections and possible errors."}
  const j=[];
  cr.forEach(x=>{const n=Number(x.amount);if(!n)return;if(x.effect==="add"){j.push({a:"Bank",d:n,c:0},{a:x.desc,d:0,c:n})}else{j.push({a:x.desc,d:n,c:0},{a:"Bank",d:0,c:n})}});
  $("journal").innerHTML=j.length?j.map(x=>"<tr><td>"+escapeHtml(x.a)+"</td><td>"+(x.d?money(x.d):"—")+"</td><td>"+(x.c?money(x.c):"—")+"</td></tr>").join(""):'<tr><td colspan="3">No cash-book adjustment entries entered.</td></tr>';

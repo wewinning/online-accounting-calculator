@@ -54,6 +54,7 @@ function valid(ids){for(const id of ids){const x=el(id);if(x.value.trim()===""||
 function calcManufacturing(){
 const ids=["m_openRM","m_purch","m_carriage","m_returns","m_closeRM","m_labour","m_direct","m_foh","m_openWIP","m_closeWIP","m_openFG","m_closeFG","m_sell","m_admin"];
 if(!valid(ids))return;
+if(el("m_sales").value.trim()!==""&&(!Number.isFinite(val("m_sales"))||val("m_sales")<0)){alert("Sales revenue must be a valid non-negative amount.");el("m_sales").focus();return}
 const open=val("m_openRM"),p=val("m_purch"),car=val("m_carriage"),ret=val("m_returns"),close=val("m_closeRM"),lab=val("m_labour"),direct=val("m_direct"),foh=val("m_foh"),ow=val("m_openWIP"),cw=val("m_closeWIP"),of=val("m_openFG"),cf=val("m_closeFG"),sell=val("m_sell"),admin=val("m_admin"),sales=el("m_sales").value.trim()===""?0:val("m_sales");
 const netPurch=p-ret,materials=open+netPurch+car-close,prime=materials+lab+direct,factory=prime+foh,production=factory+ow-cw,costProductionSales=of+production-cf,totalCost=costProductionSales+sell+admin,profit=sales-totalCost;
 if(netPurch<0||materials<0||production<0||costProductionSales<0){alert("The inputs produce a negative materials or production cost. Please check returns and closing balances.");return}
@@ -62,7 +63,8 @@ show("m_result","<h3>Manufacturing and cost statement</h3><table>"+rows.map((r,i
 }
 function calcPartnership(){
 const ids=["p_profit","p_capA","p_capB","p_ic","p_salA","p_salB","p_drawA","p_drawB","p_id","p_ratioA","p_ratioB"];
-if(!valid(ids))return;
+if(!valid(ids.filter(id=>id!=="p_profit")))return;
+if(el("p_profit").value.trim()===""||!Number.isFinite(val("p_profit"))){alert("Enter a valid profit or loss before appropriations.");el("p_profit").focus();return}
 const profit=val("p_profit"),capA=val("p_capA"),capB=val("p_capB"),ic=val("p_ic"),salA=val("p_salA"),salB=val("p_salB"),drawA=val("p_drawA"),drawB=val("p_drawB"),idRate=val("p_id"),rA=val("p_ratioA"),rB=val("p_ratioB"),openA=Number(el("p_openA").value),openB=Number(el("p_openB").value);
 if(!Number.isFinite(openA)||!Number.isFinite(openB)||rA<=0||rB<=0||ic>100||idRate>100){alert("Enter valid opening current account balances, positive sharing ratios and rates not exceeding 100%.");return}
 const interestA=capA*ic/100,interestB=capB*ic/100,drawIntA=drawA*idRate/100,drawIntB=drawB*idRate/100,available=profit+drawIntA+drawIntB,appropriations=salA+salB+interestA+interestB,residual=available-appropriations,shareA=residual*rA/(rA+rB),shareB=residual*rB/(rA+rB),totalA=salA+interestA+shareA,totalB=salB+interestB+shareB,closeA=openA+totalA-drawA-drawIntA,closeB=openB+totalB-drawB-drawIntB;

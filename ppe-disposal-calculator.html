@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPE Disposal Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#718078;--line:#e3ebe6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg)}
+header{background:#fff;padding:20px 7%;border-bottom:1px solid var(--line)}header a{color:var(--green);text-decoration:none;font-weight:bold}
+main{max-width:940px;margin:42px auto;padding:0 18px}h1{font-size:32px;margin:0 0 10px}.subtitle{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;margin-top:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}input{width:100%;padding:13px;border:1px solid #d8e3dc;border-radius:8px;font-size:16px;color:var(--dark)}
+.hint,.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:13px 18px;font-size:14px;font-weight:bold;cursor:pointer}
+.secondary{background:#edf5f0;color:var(--green);margin-left:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.error{color:#b42318;font-size:14px;margin-top:12px}.results{display:none;margin-top:25px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f2f8f4;border-radius:10px;padding:16px}.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.metric strong{font-size:18px;color:var(--green);overflow-wrap:anywhere}
+h2{font-size:20px;margin:26px 0 12px}.working{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:17px;line-height:1.8;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#f5f8f6;color:#52635b}td:last-child,th:last-child{text-align:right}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.grid,.summary{grid-template-columns:1fr}.panel{padding:18px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<h1>Property, Plant & Equipment Disposal Calculator</h1>
+<p class="subtitle">Calculate an asset's carrying amount on disposal, determine the gain or loss, and generate the suggested derecognition journal entry.</p>
+<section class="panel">
+<div class="grid">
+<div class="field"><label for="cost">Original cost of asset (R)</label><input id="cost" type="number" min="0" step="0.01" placeholder="e.g. 120000"></div>
+<div class="field"><label for="accum">Accumulated depreciation before current period (R)</label><input id="accum" type="number" min="0" step="0.01" value="30000"></div>
+<div class="field"><label for="current">Depreciation up to date of disposal (R)</label><input id="current" type="number" min="0" step="0.01" value="5000"><div class="hint">Enter depreciation for the current period up to the disposal date, if it has not already been included in accumulated depreciation.</div></div>
+<div class="field"><label for="proceeds">Disposal proceeds (R)</label><input id="proceeds" type="number" min="0" step="0.01" placeholder="e.g. 70000"></div>
+<div class="field"><label for="costs">Direct costs of disposal (R)</label><input id="costs" type="number" min="0" step="0.01" value="0"><div class="hint">Optional costs directly attributable to the sale.</div></div>
+<div class="field"><label for="asset">Asset account name</label><input id="asset" type="text" value="Equipment"></div>
+</div>
+<div class="actions"><button onclick="calculate()">Calculate disposal</button><button class="secondary" onclick="example()">Load worked example</button><button class="secondary" onclick="resetForm()">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+<div class="results" id="results">
+<div class="summary">
+<div class="metric"><span>Carrying amount at disposal</span><strong id="carrying">—</strong></div>
+<div class="metric"><span>Net disposal proceeds</span><strong id="net">—</strong></div>
+<div class="metric"><span>Gain / (loss) on disposal</span><strong id="gain">—</strong></div>
+</div>
+<h2>Calculation workings</h2><div class="working" id="working"></div>
+<h2>Suggested journal entry</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Account</th><th>Debit (R)</th><th>Credit (R)</th></tr></thead><tbody id="journal"></tbody></table></div>
+<p class="note" id="narration"></p>
+<div class="actions" style="margin-top:16px"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="copyJournal()">Copy journal</button></div>
+</div>
+</section>
+<p class="note">Learning aid: assumes the asset is derecognised on disposal and the proceeds and direct disposal costs are supplied separately. Depreciation must be updated to the disposal date first. Tax, VAT, impairment, revaluation and complex disposal arrangements are not included. Apply the accounting policy and framework required by your course question.</p>
+</main>
+<footer>Online Accounting Calculator · Student Edition</footer>
+<script>
+const el=id=>document.getElementById(id);
+const money=n=>"R "+n.toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
+let journalText="";
+function calculate(){
+ el("error").textContent="";el("results").style.display="none";
+ const raw=["cost","accum","current","proceeds","costs"];
+ const v={};for(const id of raw){if(el(id).value.trim()===""){el("error").textContent="Complete all amount fields. Enter 0 where an amount does not apply.";return;}v[id]=Number(el(id).value);if(!Number.isFinite(v[id])||v[id]<0){el("error").textContent="Amounts must be valid numbers of zero or more.";return;}}
+ if(v.accum+v.current>v.cost){el("error").textContent="Accumulated depreciation, including depreciation up to disposal, cannot exceed the asset's original cost.";return;}
+ if(!el("asset").value.trim()){el("error").textContent="Enter the asset account name.";return;}
+ const carrying=v.cost-v.accum-v.current, net=v.proceeds-v.costs, difference=net-carrying;
+ const asset=el("asset").value.trim();
+ el("carrying").textContent=money(carrying);el("net").textContent=money(net);
+ el("gain").textContent=(difference<0?"Loss: ":"Gain: ")+money(Math.abs(difference));
+ el("working").innerHTML="Original cost: "+money(v.cost)+"<br>Less accumulated depreciation before current period: "+money(v.accum)+"<br>Less depreciation up to disposal: "+money(v.current)+"<br><strong>Carrying amount at disposal: "+money(carrying)+"</strong><br>Proceeds: "+money(v.proceeds)+"<br>Less direct disposal costs: "+money(v.costs)+"<br>Net disposal proceeds: "+money(net)+"<br><strong>"+(difference>=0?"Gain":"Loss")+" on disposal: "+money(Math.abs(difference))+"</strong>";
+ const rows=[];
+ if(v.proceeds>0)rows.push([ "Bank / Receivable",v.proceeds,0 ]);
+ if(v.accum+v.current>0)rows.push([ "Accumulated depreciation – "+asset,v.accum+v.current,0 ]);
+ if(difference<0)rows.push([ "Loss on disposal",Math.abs(difference),0 ]);
+ rows.push([asset,0,v.cost]);
+ if(difference>0)rows.push([ "Gain on disposal",0,difference]);
+ if(v.costs>0)rows.push([ "Bank / Payable – disposal costs",0,v.costs ]);
+ el("journal").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+(r[1]?money(r[1]):"—")+"</td><td>"+(r[2]?money(r[2]):"—")+"</td></tr>").join("");
+ journalText=rows.map(r=>r[0]+" | Dr "+(r[1]?money(r[1]):"—")+" | Cr "+(r[2]?money(r[2]):"—")).join("\n");
+ el("narration").textContent="Narration: To derecognise "+asset+" on disposal, remove its original cost and accumulated depreciation, record the proceeds and recognise the resulting gain or loss. The disposal costs are shown as a separate credit to Bank / Payable in this simplified combined entry.";
+ el("results").style.display="block";
+}
+function example(){el("cost").value=120000;el("accum").value=30000;el("current").value=5000;el("proceeds").value=70000;el("costs").value=0;el("asset").value="Equipment";calculate();}
+function resetForm(){["cost","proceeds"].forEach(id=>el(id).value="");el("accum").value=0;el("current").value=0;el("costs").value=0;el("asset").value="Equipment";el("error").textContent="";el("results").style.display="none";}
+function copyJournal(){if(!journalText)return;const text="Suggested asset disposal journal\n"+journalText+"\n";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{el("narration").textContent="Journal copied to clipboard.";}).catch(()=>{el("narration").textContent="Copy was not available in this browser. Use Print / Save as PDF instead.";});}else{el("narration").textContent="Copy is not available in this browser. Use Print / Save as PDF instead.";}}
+</script>
+</body></html>

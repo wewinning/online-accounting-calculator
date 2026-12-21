@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Trial Balance & Financial Statements | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#687970;--line:#dce7e0;--red:#a33434}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%}header a{color:var(--green);font-weight:bold;text-decoration:none}
+main{max-width:1180px;margin:30px auto;padding:0 18px}.intro{margin-bottom:24px}.intro h1{font-size:clamp(27px,4vw,38px);margin:0 0 8px}.intro p{color:var(--muted);max-width:850px;margin:0}
+.notice{background:#eaf3ed;border-left:4px solid var(--green);padding:13px 16px;border-radius:7px;margin:18px 0;color:#345447}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0;box-shadow:0 3px 14px #183d2c08}
+.panel h2{font-size:20px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8f0eb;color:var(--dark)}button.danger{background:#f9eaea;color:#8c2d2d}
+button:focus,input:focus,select:focus{outline:2px solid #91c4ad;outline-offset:1px}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f3f7f4;color:#40594d;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+td input,td select{width:100%;min-width:95px;padding:9px;border:1px solid #ccd9d0;border-radius:6px;font:inherit}td .account{min-width:180px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.totals{font-weight:bold;background:#f6f9f7}
+.status{padding:12px 14px;border-radius:8px;background:#f1f5f2;margin:14px 0;font-weight:bold}.status.good{background:#e7f5eb;color:#17613d}.status.bad{background:#fff0ee;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{background:#f2f6f3;padding:14px;border-radius:9px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:21px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#e8f0eb;color:var(--dark)}.tabs button.active{background:var(--green);color:#fff}
+.report{display:none}.report.active{display:block}.report h3{font-size:17px;margin:18px 0 8px}.report table{min-width:0}.report td:last-child{text-align:right;font-variant-numeric:tabular-nums}.report .total td{font-weight:bold;border-top:2px solid #8da99a}.report .grand td{font-weight:bold;background:#edf4ef}
+.small{font-size:12px;color:var(--muted)}.warning{color:#8b4d00}.empty{color:var(--muted);padding:12px 0}
+@media(max-width:700px){main{margin:20px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.metric strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<section class="intro">
+<h1>Advanced Trial Balance & Financial Statements</h1>
+<p>Enter an unadjusted trial balance, record year-end journal adjustments, then generate an adjusted trial balance and draft financial statements. Designed as a learning and checking tool for university-level accounting practice.</p>
+</section>
+<div class="notice"><strong>Study tool:</strong> This generator uses the account classifications you select. Review classifications, accounting policies, tax treatment and applicable IFRS requirements before using an answer in an assignment. It is not a substitute for a complete IFRS reporting model.</div>
+
+<section class="panel">
+<h2>1. Unadjusted trial balance</h2>
+<p class="sub">Enter each ledger account once. Use debit or credit according to its balance. Choose the account's statement classification carefully.</p>
+<div class="actions"><button class="secondary" onclick="loadExample()">Load university-level example</button><button class="secondary" onclick="addBaseRow()">+ Add account</button><button class="danger" onclick="clearBase()">Clear all</button></div>
+<div class="table-wrap"><table id="baseTable"><thead><tr><th style="width:23%">Account name</th><th style="width:28%">Classification</th><th>Debit (R)</th><th>Credit (R)</th><th></th></tr></thead><tbody></tbody><tfoot><tr class="totals"><td colspan="2">Unadjusted totals</td><td id="baseDebit" class="num">R0.00</td><td id="baseCredit" class="num">R0.00</td><td></td></tr></tfoot></table></div>
+<div id="baseStatus" class="status">Enter your trial balance to check whether total debits equal total credits.</div>
+</section>
+
+<section class="panel">
+<h2>2. Year-end adjusting journals</h2>
+<p class="sub">Enter adjustment lines as double entries. Every journal must balance before it can be included. Add a separate line for each debit and credit leg.</p>
+<div class="actions"><button class="secondary" onclick="addAdjRow()">+ Add adjustment line</button><button class="secondary" onclick="loadAdjustmentExample()">Load example adjustments</button><button class="danger" onclick="clearAdjustments()">Clear adjustments</button></div>
+<div class="table-wrap"><table id="adjTable"><thead><tr><th style="width:18%">Journal ref.</th><th style="width:22%">Account</th><th style="width:25%">Classification</th><th>Debit (R)</th><th>Credit (R)</th><th></th></tr></thead><tbody></tbody><tfoot><tr class="totals"><td colspan="3">Adjustment totals</td><td id="adjDebit" class="num">R0.00</td><td id="adjCredit" class="num">R0.00</td><td></td></tr></tfoot></table></div>
+<div id="adjStatus" class="status">No adjustments entered.</div>
+</section>
+
+<section class="panel">
+<h2>3. Generate the reports</h2>
+<p class="sub">The adjusted trial balance and statements are generated only when the unadjusted trial balance and all adjustment journals balance.</p>
+<button onclick="generateReports()">Generate adjusted trial balance & statements</button>
+<div id="reportStatus" class="status">Complete the trial balance and adjustments first.</div>
+<div id="reportArea" style="display:none">
+<div class="grid" id="summary"></div>
+<div class="tabs">
+<button class="active" data-tab="adjusted" onclick="showTab('adjusted',this)">Adjusted trial balance</button>
+<button data-tab="pl" onclick="showTab('pl',this)">Profit or loss</button>
+<button data-tab="sfp" onclick="showTab('sfp',this)">Financial position</button>
+<button data-tab="checks" onclick="showTab('checks',this)">Checks & workings</button>
+</div>
+<div id="adjusted" class="report active"></div>
+<div id="pl" class="report"></div>
+<div id="sfp" class="report"></div>
+<div id="checks" class="report"></div>
+<div class="actions"><button class="secondary" onclick="window.print()">Print / Save reports as PDF</button></div>
+</div>
+</section>
+</main>
+<script>
+const categories=[
+['Current assets','Current assets'],['Non-current assets','Non-current assets'],['Current liabilities','Current liabilities'],['Non-current liabilities','Non-current liabilities'],['Equity','Equity / capital'],['Drawings','Drawings'],['Revenue','Revenue'],['Cost of sales','Cost of sales'],['Operating expenses','Operating expenses'],['Other income','Other income'],['Finance costs','Finance costs'],['Income tax expense','Income tax expense'],['Other comprehensive income','Other comprehensive income']
+];
+const fmt=n=>'R'+Math.abs(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=n=>(n<0?'(':'')+fmt(n)+(n<0?')':'');
+const opts=()=>categories.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');
+function addBaseRow(name='',cat='Current assets',debit='',credit=''){
+ const tr=document.createElement('tr');tr.innerHTML='<td><input class="account" aria-label="Account name" placeholder="e.g. Bank" value="'+name+'"></td><td><select aria-label="Classification">'+opts()+'</select></td><td><input type="number" min="0" step="0.01" aria-label="Debit amount" value="'+debit+'"></td><td><input type="number" min="0" step="0.01" aria-label="Credit amount" value="'+credit+'"></td><td><button class="danger" onclick="this.closest(\'tr\').remove();refresh()">Remove</button></td>';
+ tr.querySelector('select').value=cat;tr.querySelectorAll('input').forEach(x=>x.addEventListener('input',refresh));tr.querySelector('select').addEventListener('change',refresh);document.querySelector('#baseTable tbody').appendChild(tr);refresh();
+}
+function addAdjRow(ref='',name='',cat='Operating expenses',debit='',credit=''){
+ const tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="Journal reference" placeholder="e.g. A1" value="'+ref+'"></td><td><input class="account" aria-label="Adjustment account" placeholder="Account name" value="'+name+'"></td><td><select aria-label="Adjustment classification">'+opts()+'</select></td><td><input type="number" min="0" step="0.01" aria-label="Adjustment debit" value="'+debit+'"></td><td><input type="number" min="0" step="0.01" aria-label="Adjustment credit" value="'+credit+'"></td><td><button class="danger" onclick="this.closest(\'tr\').remove();refresh()">Remove</button></td>';
+ tr.querySelector('select').value=cat;tr.querySelectorAll('input').forEach(x=>x.addEventListener('input',refresh));tr.querySelector('select').addEventListener('change',refresh);document.querySelector('#adjTable tbody').appendChild(tr);refresh();
+}
+function readRows(selector,adjustment=false){
+ const rows=[...document.querySelectorAll(selector+' tbody tr')];let data=[],error='';
+ rows.forEach((tr,i)=>{
+  const ins=tr.querySelectorAll('input'),sel=tr.querySelector('select');
+  const name=adjustment?ins[1].value.trim():ins[0].value.trim();
+  const debit=Number(ins[adjustment?2:1].value||0),credit=Number(ins[adjustment?3:2].value||0);
+  const ref=adjustment?ins[0].value.trim():'';
+  if(!name){if(debit||credit)error='Every line with an amount needs an account name.';return;}
+  if([...ins].some(x=>x.value!==''&&x.type==='number'&&(!Number.isFinite(Number(x.value))||Number(x.value)<0)))error='Amounts must be valid numbers of zero or more.';
+  if(debit>0&&credit>0)error='An individual account line cannot contain both a debit and a credit.';
+  if(!debit&&!credit) return;
+  data.push({name,cat:sel.value,debit,credit,ref});
+ });return {data,error};
+}
+function totals(rows){return rows.reduce((a,r)=>({d:a.d+r.debit,c:a.c+r.credit}),{d:0,c:0})}
+function status(el,msg,kind=''){el.className='status '+kind;el.textContent=msg}
+function refresh(){
+ const b=readRows('#baseTable'),a=readRows('#adjTable',true),bt=totals(b.data),at=totals(a.data);
+ document.getElementById('baseDebit').textContent=fmt(bt.d);document.getElementById('baseCredit').textContent=fmt(bt.c);
+ document.getElementById('adjDebit').textContent=fmt(at.d);document.getElementById('adjCredit').textContent=fmt(at.c);
+ if(b.error)status(document.getElementById('baseStatus'),b.error,'bad');
+ else if(Math.abs(bt.d-bt.c)<.005&&b.data.length)status(document.getElementById('baseStatus'),'Balanced: total debits equal total credits. ('+fmt(bt.d)+')','good');
+ else status(document.getElementById('baseStatus'),'Difference: '+fmt(Math.abs(bt.d-bt.c))+'. '+(bt.d>bt.c?'Debits exceed credits.':'Credits exceed debits.'),'bad');
+ if(a.error)status(document.getElementById('adjStatus'),a.error,'bad');
+ else if(!a.data.length)status(document.getElementById('adjStatus'),'No adjustments entered. You can generate reports using the unadjusted trial balance.');
+ else if(Math.abs(at.d-at.c)<.005)status(document.getElementById('adjStatus'),'Adjustments balance: '+fmt(at.d)+' debits and credits.','good');
+ else status(document.getElementById('adjStatus'),'Adjustment journals do not balance. Difference: '+fmt(Math.abs(at.d-at.c))+'.','bad');
+}
+function clearBase(){document.querySelector('#baseTable tbody').innerHTML='';addBaseRow()}
+function clearAdjustments(){document.querySelector('#adjTable tbody').innerHTML='';refresh()}
+function loadExample(){
+ document.querySelector('#baseTable tbody').innerHTML='';
+ [
+ ['Bank','Current assets',35000,0],['Trade receivables','Current assets',18000,0],['Inventory','Current assets',12000,0],
+ ['Equipment','Non-current assets',60000,0],['Accumulated depreciation - equipment','Non-current assets',0,12000],
+ ['Trade payables','Current liabilities',0,14000],['Long-term loan','Non-current liabilities',0,25000],
+ ['Ordinary share capital','Equity',0,50000],['Sales','Revenue',0,80000],['Cost of sales','Cost of sales',30000,0],
+ ['Rent expense','Operating expenses',8000,0],['Salaries expense','Operating expenses',12000,0],['Drawings','Drawings',6000,0]
+ ].forEach(x=>addBaseRow(...x));
+}
+function loadAdjustmentExample(){
+ document.querySelector('#adjTable tbody').innerHTML='';
+ addAdjRow('A1','Depreciation expense','Operating expenses',6000,0);
+ addAdjRow('A1','Accumulated depreciation - equipment','Non-current assets',0,6000);
+ addAdjRow('A2','Salaries expense','Operating expenses',2000,0);
+ addAdjRow('A2','Accrued salaries','Current liabilities',0,2000);
+ refresh();
+}
+function generateReports(){
+ const b=readRows('#baseTable'),a=readRows('#adjTable',true),bt=totals(b.data),at=totals(a.data),st=document.getElementById('reportStatus');
+ if(b.error||a.error){status(st,b.error||a.error,'bad');return}
+ if(!b.data.length){status(st,'Enter at least one trial balance account.','bad');return}
+ if(Math.abs(bt.d-bt.c)>.005){status(st,'The unadjusted trial balance must balance before reports can be generated.','bad');return}
+ if(Math.abs(at.d-at.c)>.005){status(st,'Adjusting journals must balance before reports can be generated.','bad');return}
+ const map=new Map();
+ [...b.data,...a.data].forEach(r=>{const key=r.name.trim().toLowerCase()+'|'+r.cat;const x=map.get(key)||{name:r.name.trim(),cat:r.cat,debit:0,credit:0};x.debit+=r.debit;x.credit+=r.credit;map.set(key,x)});
+ const rows=[...map.values()].map(r=>({...r,balance:r.debit-r.credit})).sort((x,y)=>x.name.localeCompare(y.name));
+ const total=totals(rows);
+ if(Math.abs(total.d-total.c)>.005){status(st,'The adjusted trial balance does not balance. Check your adjustments.','bad');return}
+ const sum=cat=>rows.filter(r=>r.cat===cat).reduce((s,r)=>s+r.balance,0);
+ const assetCats=['Current assets','Non-current assets'],liabCats=['Current liabilities','Non-current liabilities'];
+ const assets=assetCats.reduce((s,c)=>s+sum(c),0);
+ const liabilities=liabCats.reduce((s,c)=>s-sum(c),0);
+ const capital=-sum('Equity'),drawings=sum('Drawings');
+ const revenue=-sum('Revenue'),otherIncome=-sum('Other income'),cos=sum('Cost of sales'),opex=sum('Operating expenses'),finance=sum('Finance costs'),tax=sum('Income tax expense'),oci=-sum('Other comprehensive income');
+ const gross=revenue-cos,profit=gross+otherIncome-opex-finance-tax;
+ const equity=capital-drawings+profit+oci;
+ const netAssets=assets-liabilities-equity;
+ const moneyCell=n=>'<td>'+val(n)+'</td>';
+ const line=(label,n,cls='')=>'<tr class="'+cls+'"><td>'+label+'</td>'+moneyCell(n)+'</tr>';
+ document.getElementById('summary').innerHTML=[
+ ['Adjusted debit total',fmt(total.d)],['Adjusted credit total',fmt(total.c)],['Net profit / (loss)',val(profit)]
+ ].map(x=>'<div class="metric"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('');
+ document.getElementById('adjusted').innerHTML='<h3>Adjusted trial balance</h3><div class="table-wrap"><table><thead><tr><th>Account</th><th>Classification</th><th>Debit</th><th>Credit</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeHtml(r.name)+'</td><td>'+r.cat+'</td><td class="num">'+(r.balance>0?fmt(r.balance):'—')+'</td><td class="num">'+(r.balance<0?fmt(-r.balance):'—')+'</td></tr>').join('')+'</tbody><tfoot><tr class="grand"><td colspan="2">Totals</td><td class="num">'+fmt(total.d)+'</td><td class="num">'+fmt(total.c)+'</td></tr></tfoot></table></div><p class="small">Balances are displayed on their normal debit or credit side after combining entries with the same account name and classification.</p>';
+ document.getElementById('pl').innerHTML='<h3>Statement of profit or loss (draft)</h3><p class="small">For the period covered by the trial balance</p><table><tbody>'+line('Revenue',revenue)+line('Cost of sales',-cos)+line('Gross profit / (loss)',gross,'total')+line('Other income',otherIncome)+line('Operating expenses',-opex)+line('Finance costs',-finance)+line('Profit before tax',gross+otherIncome-opex-finance,'total')+line('Income tax expense',-tax)+line('Profit / (loss) for the period',profit,'grand')+line('Other comprehensive income',oci)+line('Total comprehensive income',profit+oci,'grand')+'</tbody></table><p class="small">This simplified layout groups accounts by the classification selected. It does not automatically apply all IFRS presentation, disclosure or offsetting rules.</p>';
+ document.getElementById('sfp').innerHTML='<h3>Statement of financial position (draft)</h3><p class="small">As at the reporting date</p><table><tbody><tr class="total"><td colspan="2">Assets</td></tr>'+line('Current assets',sum('Current assets'))+line('Non-current assets',sum('Non-current assets'))+line('Total assets',assets,'grand')+'<tr class="total"><td colspan="2">Equity and liabilities</td></tr>'+line('Current liabilities',liabCats.length? -sum('Current liabilities'):0)+line('Non-current liabilities',-sum('Non-current liabilities'))+line('Total liabilities',liabilities,'total')+line('Capital / equity',capital)+line('Less: Drawings',-drawings)+line('Add: Profit / (loss) for period',profit)+line('Other comprehensive income',oci)+line('Total equity',equity,'total')+line('Total equity and liabilities',equity+liabilities,'grand')+'</tbody></table>';
+ document.getElementById('checks').innerHTML='<h3>Accounting equation and control checks</h3><table><tbody>'+line('Total assets',assets)+line('Total liabilities',liabilities)+line('Closing equity (including current period result)',equity)+line('Total liabilities and equity',liabilities+equity)+line('Difference: assets less liabilities and equity',netAssets,'grand')+'</tbody></table><p class="status '+(Math.abs(netAssets)<.005?'good':'bad')+'">'+(Math.abs(netAssets)<.005?'Statement of financial position balances.':'Statement of financial position does not balance. Difference: '+val(netAssets)+'. Check account classifications, opening equity, drawings and omitted balances.')+'</p><h3>Calculation of profit</h3><p>Gross profit = revenue ('+fmt(revenue)+') less cost of sales ('+fmt(cos)+') = '+val(gross)+'.</p><p>Profit for the period = gross profit plus other income, less operating expenses, finance costs and income tax = '+val(profit)+'.</p><p class="small">A balanced trial balance does not by itself prove that transactions are complete, correctly classified or IFRS-compliant. Review all source records and adjustments.</p>';
+ document.getElementById('reportArea').style.display='block';status(st,'Reports generated. Review the statement of financial position check and all classifications.','good');showTab('adjusted',document.querySelector('[data-tab="adjusted"]'));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id,btn){document.querySelectorAll('.report').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
+addBaseRow();loadExample();loadAdjustmentExample();
+</script>
+</body>
+</html>

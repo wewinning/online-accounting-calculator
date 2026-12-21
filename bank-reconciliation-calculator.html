@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Reconciliation Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#718078;--line:#e3ebe6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg)}
+header{background:#fff;padding:20px 7%;border-bottom:1px solid var(--line)}header a{color:var(--green);text-decoration:none;font-weight:bold}
+main{max-width:1000px;margin:42px auto;padding:0 18px}h1{font-size:32px;margin:0 0 10px}.subtitle{color:var(--muted);line-height:1.6;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:14px}label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}
+input,select{width:100%;padding:12px;border:1px solid #d8e3dc;border-radius:8px;font-size:15px;color:var(--dark);background:#fff}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:12px 17px;font-size:14px;font-weight:bold;cursor:pointer}
+.secondary{background:#edf5f0;color:var(--green)}.small{padding:8px 11px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+h2{font-size:20px;margin:24px 0 10px}.hint,.note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f5f8f6;color:#52635b}
+td input,td select{padding:9px;font-size:14px;min-width:100px}.tablewrap{overflow-x:auto}
+.error{color:#b42318;font-size:14px;margin-top:12px}.results{display:none;margin-top:24px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f2f8f4;padding:15px;border-radius:10px}.metric span{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.metric strong{font-size:18px;color:var(--green);overflow-wrap:anywhere}
+.status{padding:14px;border-radius:9px;background:#f2f8f4;margin-top:15px;font-weight:bold}.status.bad{background:#fff3f1;color:#a83225}.status.good{color:var(--green)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.grid,.metrics{grid-template-columns:1fr}.panel{padding:17px}h1{font-size:27px}}
+@media print{header,.actions,button{display:none!important}body{background:#fff}.panel{border:0;padding:0}.results{display:block!important}}
+</style></head><body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<h1>Bank Reconciliation Calculator</h1>
+<p class="subtitle">Reconcile the cash book with the bank statement. Separate cash-book updates from timing differences and bank errors, then check whether the adjusted balances agree.</p>
+<section class="panel">
+<h2>Starting balances</h2>
+<div class="grid">
+<div class="field"><label for="cashbook">Balance as per cash book (R)</label><input id="cashbook" type="number" step="0.01" placeholder="e.g. 18500"></div>
+<div class="field"><label for="bank">Balance as per bank statement (R)</label><input id="bank" type="number" step="0.01" placeholder="e.g. 22000"></div>
+</div>
+<p class="hint">Enter balances as positive amounts. Select whether each balance is favourable (debit in the cash book / credit at bank) or an overdraft.</p>
+<div class="grid">
+<div class="field"><label for="cashType">Cash-book balance type</label><select id="cashType"><option value="credit">Favourable balance</option><option value="debit">Overdraft</option></select></div>
+<div class="field"><label for="bankType">Bank-statement balance type</label><select id="bankType"><option value="credit">Favourable balance</option><option value="debit">Overdraft</option></select></div>
+</div>
+</section>
+<section class="panel">
+<h2>1. Items to update the cash book</h2>
+<p class="hint">These items appear on the bank statement but have not yet been recorded in the cash book, or are corrections to cash-book errors. Add increases to the cash-book balance and subtract decreases.</p>
+<div class="tablewrap"><table><thead><tr><th>Description</th><th>Effect on cash book</th><th>Amount (R)</th><th></th></tr></thead><tbody id="cashRows"></tbody></table></div>
+<div class="actions"><button class="secondary small" onclick="addRow('cashRows')">+ Add cash-book item</button></div>
+<h2>2. Timing differences and bank errors</h2>
+<p class="hint">These remain on the bank reconciliation statement. Add items that increase the bank-statement balance to reach the adjusted balance; subtract items that decrease it. Common examples are deposits not yet credited and payments not yet presented.</p>
+<div class="tablewrap"><table><thead><tr><th>Description</th><th>Effect on bank statement</th><th>Amount (R)</th><th></th></tr></thead><tbody id="bankRows"></tbody></table></div>
+<div class="actions"><button class="secondary small" onclick="addRow('bankRows')">+ Add bank-side item</button></div>
+<div class="actions"><button onclick="calculate()">Calculate reconciliation</button><button class="secondary" onclick="example()">Load worked example</button><button class="secondary" onclick="resetForm()">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+<div class="results" id="results">
+<h2>Reconciliation summary</h2>
+<div class="metrics">
+<div class="metric"><span>Adjusted cash-book balance</span><strong id="adjustedCash">—</strong></div>
+<div class="metric"><span>Adjusted bank-statement balance</span><strong id="adjustedBank">—</strong></div>
+<div class="metric"><span>Difference</span><strong id="difference">—</strong></div>
+</div>
+<div id="status" class="status"></div>
+<h2>Cash-book adjustment journal entries</h2>
+<div class="tablewrap"><table><thead><tr><th>Account</th><th>Debit (R)</th><th>Credit (R)</th></tr></thead><tbody id="journal"></tbody></table></div>
+<p class="note">Journal descriptions are suggested account placeholders. Replace them with the exact ledger accounts in your question. Timing differences and bank errors are not posted to the cash book unless the bank confirms an error that requires a correction in your own records.</p>
+<h2>Reconciliation workings</h2><div class="tablewrap"><table><thead><tr><th>Step</th><th>Amount (R)</th></tr></thead><tbody id="workings"></tbody></table></div>
+<div class="actions"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="copyResults()">Copy results</button></div>
+</div>
+</section>
+<p class="note">Study note: a bank reconciliation explains differences between the entity's cash-book balance and the bank's records at a particular date. Confirm whether a question gives a favourable balance or an overdraft, and follow its required sign convention. This calculator uses positive amounts with a separate balance-type selection.</p>
+</main><footer>Online Accounting Calculator · Student Edition</footer>
+<script>
+const $=id=>document.getElementById(id);
+let lastCopy="";
+function addRow(target,desc="",effect="subtract",amount=""){
+ const tr=document.createElement("tr");
+ tr.innerHTML='<td><input aria-label="Description" class="desc" placeholder="e.g. Bank charges"></td><td><select class="effect"><option value="add">Add</option><option value="subtract">Subtract</option></select></td><td><input class="amount" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Amount"></td><td><button class="secondary small remove" type="button">Remove</button></td>';
+ tr.querySelector(".desc").value=desc;tr.querySelector(".effect").value=effect;tr.querySelector(".amount").value=amount;
+ tr.querySelector(".remove").addEventListener("click",()=>tr.remove());$(target).appendChild(tr);
+}
+function readRows(target){
+ return [...$(target).querySelectorAll("tr")].map(tr=>({desc:tr.querySelector(".desc").value.trim(),effect:tr.querySelector(".effect").value,amount:tr.querySelector(".amount").value.trim()})).filter(x=>x.desc||x.amount);
+}
+function money(n){return "R "+Math.abs(n).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2})+(n<0?" (overdraft)":"");}
+function signedBalance(amount,type){return type==="debit"?-amount:amount;}
+function calculate(){
+ $("error").textContent="";$("results").style.display="none";
+ if($("cashbook").value.trim()===""||$("bank").value.trim()===""){ $("error").textContent="Enter both starting balances.";return;}
+ const cb=Number($("cashbook").value),bs=Number($("bank").value);
+ if(!Number.isFinite(cb)||!Number.isFinite(bs)||cb<0||bs<0){$("error").textContent="Starting balances must be valid amounts of zero or more.";return;}
+ const cr=readRows("cashRows"),br=readRows("bankRows");
+ for(const x of [...cr,...br])if(x.amount===""||!Number.isFinite(Number(x.amount))||Number(x.amount)<0){$("error").textContent="Enter a valid amount of zero or more for every listed item.";return;}
+ let cash=signedBalance(cb,$("cashType").value),bank=signedBalance(bs,$("bankType").value);
+ let cashAdd=0,cashSub=0,bankAdd=0,bankSub=0;
+ cr.forEach(x=>{const n=Number(x.amount);if(x.effect==="add"){cash+=n;cashAdd+=n}else{cash-=n;cashSub+=n}});
+ br.forEach(x=>{const n=Number(x.amount);if(x.effect==="add"){bank+=n;bankAdd+=n}else{bank-=n;bankSub+=n}});
+ const diff=cash-bank;
+ $("adjustedCash").textContent=money(cash);$("adjustedBank").textContent=money(bank);$("difference").textContent=money(diff);
+ const status=$("status");
+ if(Math.abs(diff)<0.005){status.className="status good";status.textContent="✓ Reconciled: the adjusted balances agree."}
+ else{status.className="status bad";status.textContent="Not yet reconciled. The adjusted balances differ by "+money(diff)+". Review omitted items, signs, overdraft selections and possible errors."}
+ const j=[];
+ cr.forEach(x=>{const n=Number(x.amount);if(!n)return;if(x.effect==="add"){j.push({a:"Bank",d:n,c:0},{a:x.desc,d:0,c:n})}else{j.push({a:x.desc,d:n,c:0},{a:"Bank",d:0,c:n})}});
+ $("journal").innerHTML=j.length?j.map(x=>"<tr><td>"+escapeHtml(x.a)+"</td><td>"+(x.d?money(x.d):"—")+"</td><td>"+(x.c?money(x.c):"—")+"</td></tr>").join(""):'<tr><td colspan="3">No cash-book adjustment entries entered.</td></tr>';
+ const rows=[["Starting cash-book balance",signedBalance(cb,$("cashType").value)],["Add cash-book items",cashAdd],["Less cash-book items", -cashSub],["Adjusted cash-book balance",cash],["Starting bank-statement balance",signedBalance(bs,$("bankType").value)],["Add bank-side items",bankAdd],["Less bank-side items",-bankSub],["Adjusted bank-statement balance",bank]];
+ $("workings").innerHTML=rows.map((x,i)=>"<tr><td>"+x[0]+"</td><td>"+(i===3||i===7?money(x[1]):(x[1]<0?"−":"")+money(x[1]))+"</td></tr>").join("");
+ lastCopy="Bank reconciliation results\nAdjusted cash book: "+money(cash)+"\nAdjusted bank statement: "+money(bank)+"\nDifference: "+money(diff)+"\n"+status.textContent;
+ $("results").style.display="block";
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function example(){
+ $("cashbook").value=18500;$("bank").value=22000;$("cashType").value="credit";$("bankType").value="credit";
+ $("cashRows").innerHTML="";$("bankRows").innerHTML="";
+ addRow("cashRows","Bank charges","subtract",250);addRow("cashRows","Interest received","add",150);addRow("cashRows","Debit order","subtract",900);
+ addRow("bankRows","Deposit not yet credited","add",3000);addRow("bankRows","Unpresented EFT payment","subtract",3500);
+ calculate();
+}
+function resetForm(){
+ $("cashbook").value="";$("bank").value="";$("cashType").value="credit";$("bankType").value="credit";$("cashRows").innerHTML="";$("bankRows").innerHTML="";addRow("cashRows");addRow("bankRows");$("error").textContent="";$("results").style.display="none";
+}
+function copyResults(){if(!lastCopy)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastCopy).then(()=>{$("status").textContent="Results copied to clipboard."}).catch(()=>{$("status").textContent="Copy unavailable in this browser. Use Print / Save as PDF."})}else{$("status").textContent="Copy unavailable in this browser. Use Print / Save as PDF."}}
+addRow("cashRows");addRow("bankRows");
+</script></body></html>

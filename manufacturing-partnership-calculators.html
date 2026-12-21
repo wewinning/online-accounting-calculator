@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free university-level manufacturing account and partnership appropriation calculators with formulas and step-by-step workings.">
+<title>Manufacturing & Partnership Calculators | Online Accounting Calculator</title>
+<style>
+:root{--g:#176b55;--gd:#10513f;--d:#17352d;--m:#718078;--l:#f5f8f6;--b:#e3ebe5}*{box-sizing:border-box}body{margin:0;background:#f7f9f7;color:var(--d);font:15px/1.55 Arial,sans-serif}header{background:#fff;border-bottom:1px solid var(--b);padding:16px 6%;display:flex;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}a{color:var(--g);text-decoration:none;font-weight:bold}.wrap{max-width:1050px;margin:30px auto;padding:0 18px 60px}.hero,.panel{background:#fff;border:1px solid var(--b);border-radius:14px;padding:24px;margin-bottom:18px}.hero{background:#edf5ef}.eyebrow{color:var(--g);font-size:12px;letter-spacing:1px;font-weight:bold}h1{font-size:clamp(27px,4vw,39px);line-height:1.15;margin:8px 0}h2{font-size:21px;margin:0 0 8px}.muted,.note{color:var(--m);font-size:13px;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid #ccd9d0;border-radius:8px;font-size:14px}.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer}.btn:hover{background:var(--gd)}.result{display:none;background:#f3f8f4;border:1px solid #d5e6d9;border-radius:10px;padding:15px;margin-top:15px;overflow-x:auto}.result.show{display:block}.result table{width:100%;border-collapse:collapse;font-size:13px}.result td,.result th{padding:8px;border-bottom:1px solid #dce8df;text-align:left}.result td:last-child,.result th:last-child{text-align:right;font-variant-numeric:tabular-nums}.total{font-weight:bold}.formula{background:var(--l);padding:11px;border-radius:8px;font-size:13px;margin-top:12px}.warning{background:#fff8e9;border:1px solid #eddfbd;border-radius:8px;padding:12px;color:#6c5424;font-size:13px;margin-top:12px}footer{text-align:center;color:var(--m);font-size:12px;padding:22px}@media(max-width:600px){header{padding:14px 5%}.hero,.panel{padding:17px}.wrap{padding:0 12px 40px}}
+</style></head><body>
+<header><a href="index.html">◈ Online Accounting Calculator</a><a href="practice-centre.html">Practice Centre →</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">UNIVERSITY-LEVEL FINANCIAL ACCOUNTING</div><h1>Manufacturing & Partnership Calculators</h1><p class="muted">Build manufacturing cost statements and calculate partnership profit appropriations with transparent workings. Enter your figures in rand and review each stage of the calculation.</p><div class="warning"><strong>Study note:</strong> These are educational models. Follow the exact classifications, partnership agreement and accounting policies stated in your question. They do not replace a full set of financial statements.</div></section>
+<section class="panel" id="manufacturing"><h2>1. Manufacturing account & cost of production</h2><p class="muted">Calculate raw materials consumed, prime cost, factory cost, cost of production and cost of sales.</p>
+<div class="grid">
+<div class="field"><label>Opening raw materials (R)</label><input id="m_openRM" type="number" min="0" value="18000"></div>
+<div class="field"><label>Raw material purchases (R)</label><input id="m_purch" type="number" min="0" value="95000"></div>
+<div class="field"><label>Carriage inward (R)</label><input id="m_carriage" type="number" min="0" value="3000"></div>
+<div class="field"><label>Purchase returns (R)</label><input id="m_returns" type="number" min="0" value="2000"></div>
+<div class="field"><label>Closing raw materials (R)</label><input id="m_closeRM" type="number" min="0" value="14000"></div>
+<div class="field"><label>Direct labour (R)</label><input id="m_labour" type="number" min="0" value="42000"></div>
+<div class="field"><label>Direct expenses (R)</label><input id="m_direct" type="number" min="0" value="5000"></div>
+<div class="field"><label>Factory overheads (R)</label><input id="m_foh" type="number" min="0" value="26000"></div>
+<div class="field"><label>Opening work in progress (R)</label><input id="m_openWIP" type="number" min="0" value="7000"></div>
+<div class="field"><label>Closing work in progress (R)</label><input id="m_closeWIP" type="number" min="0" value="9000"></div>
+<div class="field"><label>Opening finished goods (R)</label><input id="m_openFG" type="number" min="0" value="12000"></div>
+<div class="field"><label>Closing finished goods (R)</label><input id="m_closeFG" type="number" min="0" value="15000"></div>
+<div class="field"><label>Selling & distribution expenses (R)</label><input id="m_sell" type="number" min="0" value="8000"></div>
+<div class="field"><label>Administrative expenses (R)</label><input id="m_admin" type="number" min="0" value="6000"></div>
+<div class="field"><label>Sales revenue (R) — optional</label><input id="m_sales" type="number" min="0" value="180000"></div>
+</div><button class="btn" onclick="calcManufacturing()">Calculate manufacturing account</button><div class="result" id="m_result" aria-live="polite"></div>
+<div class="formula"><strong>Core formulas:</strong> Materials consumed = opening materials + net purchases + carriage inward − closing materials. Prime cost = materials consumed + direct labour + direct expenses. Factory cost = prime cost + factory overheads + opening WIP − closing WIP.</div>
+<p class="note">Assumes all factory overheads are production-related and all costs are stated consistently. Selling and administrative costs are excluded from manufacturing cost and added when calculating total cost of sales.</p></section>
+<section class="panel" id="partnership"><h2>2. Partnership appropriation account</h2><p class="muted">Allocate partnership profit after partner salaries, interest on capital and interest on drawings, then divide the residual profit using the agreed ratio.</p>
+<div class="grid">
+<div class="field"><label>Net profit before appropriations (R)</label><input id="p_profit" type="number" value="240000"></div>
+<div class="field"><label>Partner A capital (R)</label><input id="p_capA" type="number" value="400000"></div>
+<div class="field"><label>Partner B capital (R)</label><input id="p_capB" type="number" value="300000"></div>
+<div class="field"><label>Interest on capital rate (%)</label><input id="p_ic" type="number" value="8"></div>
+<div class="field"><label>Partner A annual salary (R)</label><input id="p_salA" type="number" value="36000"></div>
+<div class="field"><label>Partner B annual salary (R)</label><input id="p_salB" type="number" value="24000"></div>
+<div class="field"><label>Partner A drawings (R)</label><input id="p_drawA" type="number" value="30000"></div>
+<div class="field"><label>Partner B drawings (R)</label><input id="p_drawB" type="number" value="24000"></div>
+<div class="field"><label>Interest on drawings rate (%)</label><input id="p_id" type="number" value="5"></div>
+<div class="field"><label>Partner A profit-sharing ratio</label><input id="p_ratioA" type="number" min="1" value="3"></div>
+<div class="field"><label>Partner B profit-sharing ratio</label><input id="p_ratioB" type="number" min="1" value="2"></div>
+<div class="field"><label>Opening current account A (credit positive, R)</label><input id="p_openA" type="number" value="5000"></div>
+<div class="field"><label>Opening current account B (credit positive, R)</label><input id="p_openB" type="number" value="-2000"></div>
+</div><button class="btn" onclick="calcPartnership()">Calculate appropriation</button><div class="result" id="p_result" aria-live="polite"></div>
+<div class="formula"><strong>Residual profit:</strong> Net profit + interest on drawings − partner salaries − interest on capital. The residual is shared in the agreed ratio. Current account closing balance = opening balance + appropriations − drawings − interest on drawings.</div>
+<p class="note">Assumes interest on capital and partner salaries are appropriations, interest on drawings is credited to the appropriation account, and drawings are charged to current accounts. Interest on drawings is calculated on the full entered drawings for the year; change the input to the amount calculated under your question's timing convention.</p></section>
+</main><footer>Online Accounting Calculator · Original educational study tools · South African rand (R)</footer>
+<script>
+const el=id=>document.getElementById(id),money=n=>"R"+Math.abs(n).toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2}),val=id=>Number(el(id).value);
+function show(id,html){el(id).innerHTML=html;el(id).classList.add("show")}
+function valid(ids){for(const id of ids){const x=el(id);if(x.value.trim()===""||!Number.isFinite(Number(x.value))||Number(x.value)<0){alert("Please enter valid non-negative amounts in all required fields.");x.focus();return false}}return true}
+function calcManufacturing(){
+const ids=["m_openRM","m_purch","m_carriage","m_returns","m_closeRM","m_labour","m_direct","m_foh","m_openWIP","m_closeWIP","m_openFG","m_closeFG","m_sell","m_admin","m_sales"];
+if(!valid(ids))return;
+const open=val("m_openRM"),p=val("m_purch"),car=val("m_carriage"),ret=val("m_returns"),close=val("m_closeRM"),lab=val("m_labour"),direct=val("m_direct"),foh=val("m_foh"),ow=val("m_openWIP"),cw=val("m_closeWIP"),of=val("m_openFG"),cf=val("m_closeFG"),sell=val("m_sell"),admin=val("m_admin"),sales=val("m_sales");
+const netPurch=p-ret,materials=open+netPurch+car-close,prime=materials+lab+direct,factory=prime+foh,production=factory+ow-cw,costProductionSales=of+production-cf,totalCost=costProductionSales+sell+admin,profit=sales-totalCost;
+if(netPurch<0||materials<0||production<0||costProductionSales<0){alert("The inputs produce a negative materials or production cost. Please check returns and closing balances.");return}
+const rows=[["Raw material purchases",p],["Less: purchase returns",-ret],["Net purchases",netPurch],["Add: carriage inward",car],["Add: opening raw materials",open],["Less: closing raw materials",-close],["Raw materials consumed",materials],["Add: direct labour",lab],["Add: direct expenses",direct],["Prime cost",prime],["Add: factory overheads",foh],["Add: opening work in progress",ow],["Less: closing work in progress",-cw],["Cost of production",production],["Add: opening finished goods",of],["Less: closing finished goods",-cf],["Cost of goods sold",costProductionSales],["Add: selling & distribution",sell],["Add: administrative expenses",admin],["Total cost",totalCost],["Sales revenue",sales],["Profit / (loss)",profit]];
+show("m_result","<h3>Manufacturing and cost statement</h3><table>"+rows.map((r,i)=>"<tr class='"+([6,9,13,16,19,21].includes(i)?"total":"")+"'><td>"+r[0]+"</td><td>"+(r[1]<0?"("+money(r[1])+")":money(r[1]))+"</td></tr>").join("")+"</table><p><strong>Cost of production: "+money(production)+"</strong></p><p><strong>Profit / (loss): "+(profit<0?"(":"")+money(profit)+(profit<0?")":"")+"</strong></p>");
+}
+function calcPartnership(){
+const ids=["p_profit","p_capA","p_capB","p_ic","p_salA","p_salB","p_drawA","p_drawB","p_id","p_ratioA","p_ratioB"];
+if(!valid(ids))return;
+const profit=val("p_profit"),capA=val("p_capA"),capB=val("p_capB"),ic=val("p_ic"),salA=val("p_salA"),salB=val("p_salB"),drawA=val("p_drawA"),drawB=val("p_drawB"),idRate=val("p_id"),rA=val("p_ratioA"),rB=val("p_ratioB"),openA=Number(el("p_openA").value),openB=Number(el("p_openB").value);
+if(!Number.isFinite(openA)||!Number.isFinite(openB)||rA<=0||rB<=0||ic>100||idRate>100){alert("Enter valid opening current account balances, positive sharing ratios and rates not exceeding 100%.");return}
+const interestA=capA*ic/100,interestB=capB*ic/100,drawIntA=drawA*idRate/100,drawIntB=drawB*idRate/100,available=profit+drawIntA+drawIntB,appropriations=salA+salB+interestA+interestB,residual=available-appropriations,shareA=residual*rA/(rA+rB),shareB=residual*rB/(rA+rB),totalA=salA+interestA+shareA,totalB=salB+interestB+shareB,closeA=openA+totalA-drawA-drawIntA,closeB=openB+totalB-drawB-drawIntB;
+const rows=[["Net profit before appropriations",profit],["Add: interest on drawings — A",drawIntA],["Add: interest on drawings — B",drawIntB],["Profit available for appropriation",available],["Less: partner A salary",-salA],["Less: partner B salary",-salB],["Less: interest on capital — A",-interestA],["Less: interest on capital — B",-interestB],["Residual profit / (deficit)",residual],["Partner A residual share",shareA],["Partner B residual share",shareB]];
+show("p_result","<h3>Appropriation workings</h3><table>"+rows.map((r,i)=>"<tr class='"+([3,8,9,10].includes(i)?"total":"")+"'><td>"+r[0]+"</td><td>"+(r[1]<0?"("+money(r[1])+")":money(r[1]))+"</td></tr>").join("")+"</table><h3>Partner current account summary</h3><table><tr><th>Item</th><th>Partner A</th><th>Partner B</th></tr><tr><td>Opening current account</td><td>"+money(openA)+"</td><td>"+money(openB)+"</td></tr><tr><td>Salary + interest on capital + profit share</td><td>"+money(totalA)+"</td><td>"+money(totalB)+"</td></tr><tr><td>Drawings</td><td>("+money(drawA)+")</td><td>("+money(drawB)+")</td></tr><tr><td>Interest on drawings</td><td>("+money(drawIntA)+")</td><td>("+money(drawIntB)+")</td></tr><tr class='total'><td>Closing current account</td><td>"+(closeA<0?"(":"")+money(closeA)+(closeA<0?")":"")+"</td><td>"+(closeB<0?"(":"")+money(closeB)+(closeB<0?")":"")+"</td></tr></table><p class='note'>Residual profit is shared "+rA+":"+rB+". "+(residual<0?"The residual is a deficit; partner shares are negative.":"")+"</p>");
+}
+</script></body></html>

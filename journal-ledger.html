@@ -152,6 +152,7 @@ function postEntries(){
  if(!data.lines.length){status.className='status bad';status.textContent='Enter at least one journal before posting.';return;}
  const checks=checkJournals(data);
  if(!checks.allBalanced){status.className='status bad';status.textContent='Posting stopped. Balance every journal reference first. Check the journal status and Journal check tab.';renderJournalChecks(checks);return;}
+ status.className='status';status.textContent='';
  const accounts={};
  data.lines.forEach(l=>{
   const key=l.account.trim().toLowerCase();

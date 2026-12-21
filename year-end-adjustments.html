@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year-End Adjustments Assistant | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#687970;--line:#dce7e0;--red:#a33434}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%}header a{color:var(--green);font-weight:bold;text-decoration:none}
+main{max-width:1050px;margin:30px auto;padding:0 18px}.intro h1{font-size:clamp(27px,4vw,38px);margin:0 0 8px}.intro p{color:var(--muted);margin:0;max-width:850px}
+.notice{background:#eaf3ed;border-left:4px solid var(--green);padding:13px 16px;border-radius:7px;margin:18px 0;color:#345447}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0;box-shadow:0 3px 14px #183d2c08}
+.panel h2{font-size:20px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 5px}input,select{width:100%;padding:11px;border:1px solid #ccd9d0;border-radius:7px;font:inherit;color:var(--dark);background:#fff}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer;background:var(--green);color:white}button.secondary{background:#e8f0eb;color:var(--dark)}
+button:focus,input:focus,select:focus{outline:2px solid #91c4ad;outline-offset:1px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0}
+.status{padding:12px 14px;border-radius:8px;background:#f1f5f2;margin:14px 0;font-weight:bold}.status.good{background:#e7f5eb;color:#17613d}.status.bad{background:#fff0ee;color:var(--red)}
+.entry{background:#f4f8f5;border:1px solid var(--line);border-radius:10px;padding:15px;margin:12px 0}
+.entry h3{margin:0 0 7px;font-size:16px}.entry p{margin:6px 0;color:#52635b;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f3f7f4;color:#40594d;font-size:12px;text-transform:uppercase}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.total td{font-weight:bold;border-top:2px solid #8da99a}.small{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.panel{padding:15px}}
+@media print{header,.notice,.no-print{display:none!important}body{background:white}.panel{box-shadow:none}.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<section class="intro">
+<h1>Year-End Adjustments Assistant</h1>
+<p>Choose an adjustment, enter the amount and generate the debit and credit journal with a clear explanation. Built for accounting practice and revision.</p>
+</section>
+<div class="notice"><strong>Study reminder:</strong> The correct treatment depends on the facts, the original entry and the accounting framework used in your course. This assistant uses common introductory financial-accounting treatments. Check your prescribed module material before submitting work.</div>
+<section class="panel no-print">
+<h2>1. Choose an adjustment</h2>
+<p class="sub">Select the situation that matches the question. The available fields and journal treatment will update.</p>
+<label for="kind">Adjustment type</label>
+<select id="kind" onchange="renderFields()">
+<option value="accruedExpense">Accrued expense (expense incurred, not yet paid)</option>
+<option value="prepaidExpense">Prepaid expense (paid in advance, initially recorded as an expense)</option>
+<option value="accruedIncome">Accrued income (earned, not yet received)</option>
+<option value="incomeAdvance">Income received in advance (initially recorded as income)</option>
+<option value="depreciation">Depreciation of property, plant and equipment</option>
+<option value="badDebt">Specific irrecoverable debt / write-off</option>
+<option value="allowance">Increase in expected credit loss allowance</option>
+<option value="inventoryWriteDown">Inventory write-down to net realisable value</option>
+<option value="provision">Recognise or increase a provision</option>
+</select>
+<div id="fields" class="layout"></div>
+<div class="actions" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+<button onclick="generate()">Generate adjusting journal</button>
+<button class="secondary" onclick="loadExample()">Load example</button>
+<button class="secondary" onclick="resetForm()">Reset</button>
+</div>
+<div id="validation" class="status">Choose an adjustment and enter the required details.</div>
+</section>
+<section class="panel" id="result" style="display:none">
+<h2>2. Adjusting journal</h2>
+<div id="journalOutput"></div>
+<div class="actions no-print"><button class="secondary" onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="copyJournal()">Copy journal text</button></div>
+</section>
+<section class="panel">
+<h2>3. Quick reference: common journal patterns</h2>
+<table><thead><tr><th>Adjustment</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Accrued expense</td><td>Expense</td><td>Accrued liability</td></tr>
+<tr><td>Prepaid expense consumed</td><td>Prepayment asset</td><td>Expense</td></tr>
+<tr><td>Accrued income</td><td>Accrued income asset</td><td>Income</td></tr>
+<tr><td>Income received in advance earned/owed back</td><td>Income</td><td>Income received in advance liability</td></tr>
+<tr><td>Depreciation</td><td>Depreciation expense</td><td>Accumulated depreciation</td></tr>
+<tr><td>Specific bad debt written off</td><td>Irrecoverable debts expense</td><td>Trade receivables</td></tr>
+<tr><td>Increase in ECL allowance</td><td>Impairment loss</td><td>Loss allowance</td></tr>
+<tr><td>Inventory write-down</td><td>Inventory write-down expense</td><td>Inventory / write-down allowance</td></tr>
+<tr><td>Provision recognised</td><td>Relevant expense</td><td>Provision liability</td></tr>
+</tbody></table>
+<p class="small">The table shows common patterns, not a substitute for analysing the transaction. For example, a prepaid amount originally recorded as an asset may require a different year-end entry from one originally recorded as an expense.</p>
+</section>
+</main>
+<script>
+const definitions={
+ accruedExpense:{fields:[['amount','Amount accrued (R)','number'],['expense','Expense account','text','e.g. Salaries expense'],['liability','Liability account','text','e.g. Accrued salaries']],make:v=>({title:'Accrued expense',debit:v.expense,credit:v.liability,amount:v.amount,explain:'The expense has been incurred in the current period even though payment has not yet been made. Recognise the expense and the related liability.'})},
+ prepaidExpense:{fields:[['amount','Unexpired / prepaid portion (R)','number'],['asset','Prepayment asset account','text','e.g. Prepaid insurance'],['expense','Expense account originally debited','text','e.g. Insurance expense']],make:v=>({title:'Prepaid expense',debit:v.asset,credit:v.expense,amount:v.amount,explain:'The portion relating to a future accounting period is not an expense of the current period. Transfer it out of the expense account and recognise a prepayment asset.'})},
+ accruedIncome:{fields:[['amount','Income earned but not received (R)','number'],['asset','Accrued income / receivable account','text','e.g. Interest receivable'],['income','Income account','text','e.g. Interest income']],make:v=>({title:'Accrued income',debit:v.asset,credit:v.income,amount:v.amount,explain:'The income has been earned in the current period. Recognise the income and the receivable even though cash has not yet been received.'})},
+ incomeAdvance:{fields:[['amount','Unearned portion / amount owed (R)','number'],['income','Income account originally credited','text','e.g. Rental income'],['liability','Liability account','text','e.g. Income received in advance']],make:v=>({title:'Income received in advance',debit:v.income,credit:v.liability,amount:v.amount,explain:'The amount relates to a future period or remains unearned. Remove it from current-period income and recognise a liability.'})},
+ depreciation:{fields:[['amount','Depreciation for the period (R)','number'],['expense','Depreciation expense account','text','e.g. Depreciation - equipment'],['contra','Accumulated depreciation account','text','e.g. Accumulated depreciation - equipment']],make:v=>({title:'Depreciation',debit:v.expense,credit:v.contra,amount:v.amount,explain:'Allocate the depreciable amount of the asset over its useful life. This common presentation debits depreciation expense and credits accumulated depreciation, rather than directly crediting the asset cost account.'})},
+ badDebt:{fields:[['amount','Specific irrecoverable amount (R)','number'],['expense','Irrecoverable debts / bad debts expense','text','e.g. Irrecoverable debts'],['receivable','Trade receivables account','text','e.g. Trade receivables']],make:v=>({title:'Specific irrecoverable debt write-off',debit:v.expense,credit:v.receivable,amount:v.amount,explain:'A specific customer balance assessed as irrecoverable is written off. This simple pattern assumes no existing loss allowance is being used for the write-off; where an allowance exists, the write-off is generally charged against that allowance.'})},
+ allowance:{fields:[['amount','Increase in loss allowance required (R)','number'],['expense','Impairment loss / ECL expense account','text','e.g. Impairment loss on receivables'],['allowance','Loss allowance account','text','e.g. Loss allowance - trade receivables']],make:v=>({title:'Increase in expected credit loss allowance',debit:v.expense,credit:v.allowance,amount:v.amount,explain:'Recognise the increase in the expected credit loss allowance as an impairment loss. The allowance is a contra-asset against the related receivables. This entry is for an increase; a decrease generally reverses the direction, subject to the applicable model.'})},
+ inventoryWriteDown:{fields:[['amount','Write-down amount (R)','number'],['expense','Inventory write-down expense account','text','e.g. Inventory write-down'],['credit','Credit account','select','Inventory;Inventory write-down allowance']],make:v=>({title:'Inventory write-down',debit:v.expense,credit:v.credit,amount:v.amount,explain:'Where inventory cost exceeds its net realisable value, recognise the write-down as an expense and reduce the carrying amount of inventory, directly or through an appropriate allowance account.'})},
+ provision:{fields:[['amount','Provision recognised / increase (R)','number'],['expense','Relevant expense account','text','e.g. Warranty expense'],['liability','Provision liability account','text','e.g. Warranty provision']],make:v=>({title:'Recognise or increase a provision',debit:v.expense,credit:v.liability,amount:v.amount,explain:'Recognise a provision when the applicable recognition criteria are met, including a present obligation from a past event, a probable outflow of resources and a reliable estimate. This entry records a new provision or an increase.'})}
+};
+function renderFields(){
+ const d=definitions[document.getElementById('kind').value];
+ document.getElementById('fields').innerHTML=d.fields.map(f=>{
+  let control='';
+  if(f[2]==='select')control='<select id="f_'+f[0]+'">'+f[3].split(';').map(x=>'<option>'+x+'</option>').join('')+'</select>';
+  else control='<input id="f_'+f[0]+'" type="'+f[2]+'" '+(f[2]==='number'?'min="0" step="0.01"':'')+' placeholder="'+(f[3]||'Enter account name')+'">';
+  return '<div class="field"><label for="f_'+f[0]+'">'+f[1]+'</label>'+control+'</div>';
+ }).join('');
+ document.getElementById('validation').className='status';
+ document.getElementById('validation').textContent='Enter the amount and account names, then generate the journal.';
+}
+function values(){
+ const d=definitions[document.getElementById('kind').value],v={};
+ for(const f of d.fields){const el=document.getElementById('f_'+f[0]);v[f[0]]=el.value.trim();}
+ return {d,v};
+}
+let lastJournal='';
+function generate(){
+ const {d,v}=values(),amount=Number(v.amount);
+ if(!v.amount||!Number.isFinite(amount)||amount<=0){showValidation('Enter an amount greater than zero.','bad');return;}
+ for(const f of d.fields){if(f[0]!=='amount'&&!v[f[0]]){showValidation('Complete all account fields before generating the journal.','bad');return;}}
+ const j=d.make(v),date=new Date().toLocaleDateString('en-ZA');
+ const amountText='R'+amount.toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+ lastJournal=j.title+'\nDate: '+date+'\nDebit: '+j.debit+' — '+amountText+'\nCredit: '+j.credit+' — '+amountText+'\nNarration: '+j.explain;
+ document.getElementById('journalOutput').innerHTML='<div class="entry"><h3>'+j.title+'</h3><p><strong>Suggested narration:</strong> '+j.explain+'</p><p><strong>Journal date:</strong> '+date+'</p><table><thead><tr><th>Account</th><th>Debit (R)</th><th>Credit (R)</th></tr></thead><tbody><tr><td>'+escapeHtml(j.debit)+'</td><td>'+amountText+'</td><td>—</td></tr><tr><td>'+escapeHtml(j.credit)+'</td><td>—</td><td>'+amountText+'</td></tr><tr class="total"><td>Totals</td><td>'+amountText+'</td><td>'+amountText+'</td></tr></tbody></table><p><strong>Check:</strong> Total debits equal total credits.</p></div>';
+ document.getElementById('result').style.display='block';showValidation('Journal generated successfully. Review the accounts and treatment before using it.','good');
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showValidation(t,k){const e=document.getElementById('validation');e.className='status '+k;e.textContent=t;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetForm(){document.getElementById('kind').value='accruedExpense';renderFields();document.getElementById('result').style.display='none';}
+function loadExample(){document.getElementById('kind').value='accruedExpense';renderFields();document.getElementById('f_amount').value='4500';document.getElementById('f_expense').value='Salaries expense';document.getElementById('f_liability').value='Accrued salaries';generate();}
+function copyJournal(){if(!lastJournal)return;navigator.clipboard?.writeText(lastJournal).then(()=>showValidation('Journal copied to clipboard.','good')).catch(()=>showValidation('Copy was unavailable in this browser. You can select and copy the journal manually.','bad'));}
+renderFields();
+</script>
+</body>
+</html>

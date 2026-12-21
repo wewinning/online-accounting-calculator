@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory & Cost of Sales Calculator | Online Accounting Calculator</title>
+<style>
+:root{--green:#176b55;--dark:#17352d;--bg:#f5f8f6;--muted:#687970;--line:#dce7e0;--red:#a33434}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 6%}header a{color:var(--green);font-weight:bold;text-decoration:none}
+main{max-width:1150px;margin:30px auto;padding:0 18px}.intro h1{font-size:clamp(27px,4vw,38px);margin:0 0 8px}.intro p{color:var(--muted);margin:0;max-width:900px}
+.notice{background:#eaf3ed;border-left:4px solid var(--green);padding:13px 16px;border-radius:7px;margin:18px 0;color:#345447}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0;box-shadow:0 3px 14px #183d2c08}
+.panel h2{font-size:20px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}
+input,select{width:100%;padding:10px;border:1px solid #ccd9d0;border-radius:7px;font:inherit;color:var(--dark);background:white}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer;background:var(--green);color:white}button.secondary{background:#e8f0eb;color:var(--dark)}button.danger{background:#f9eaea;color:#8c2d2d}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:780px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{background:#f3f7f4;color:#40594d;font-size:12px;text-transform:uppercase}td input,td select{min-width:90px;padding:8px}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.status{padding:12px 14px;border-radius:8px;background:#f1f5f2;margin:14px 0;font-weight:bold}.status.good{background:#e7f5eb;color:#17613d}.status.bad{background:#fff0ee;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{background:#f2f6f3;padding:14px;border-radius:9px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:21px}
+.report{margin-top:18px}.report h3{font-size:17px;margin:20px 0 8px}.report table{min-width:0}.total td{font-weight:bold;border-top:2px solid #8da99a}.small{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.layout,.grid{grid-template-columns:1fr}.panel{padding:15px}.metric strong{font-size:19px}}
+@media print{header,.notice,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Online Accounting Calculator</a></header>
+<main>
+<section class="intro"><h1>Inventory & Cost of Sales Calculator</h1><p>Calculate inventory issues and closing inventory using FIFO or weighted average cost under periodic or perpetual inventory systems.</p></section>
+<div class="notice"><strong>Study note:</strong> This calculator assumes inventory units are interchangeable and uses purchase costs entered by you. It does not include freight, discounts, import duties, abnormal waste, net realisable value write-downs or complex returns. Apply the exact assumptions and inventory policy stated in your accounting question.</div>
+
+<section class="panel no-print">
+<h2>1. Select your inventory method</h2>
+<div class="layout">
+<div class="field"><label for="method">Cost formula</label><select id="method"><option value="fifo">FIFO (first-in, first-out)</option><option value="wa">Weighted average cost</option></select></div>
+<div class="field"><label for="system">Inventory system</label><select id="system"><option value="periodic">Periodic inventory system</option><option value="perpetual">Perpetual inventory system</option></select></div>
+</div>
+<p class="small" id="methodHelp">FIFO assumes the earliest inventory costs are assigned to the earliest units sold.</p>
+</section>
+
+<section class="panel no-print">
+<h2>2. Enter inventory movements</h2>
+<p class="sub">Enter an opening balance first if one exists, followed by purchases and sales in chronological order. For perpetual calculations, the order of movements matters.</p>
+<div class="actions"><button class="secondary" onclick="loadExample()">Load worked example</button><button class="secondary" onclick="addRow()">+ Add movement</button><button class="danger" onclick="clearRows()">Clear all</button></div>
+<div class="table-wrap"><table id="movementTable"><thead><tr><th>Date / order</th><th>Movement</th><th>Units</th><th>Cost per unit (R)</th><th>Selling price per unit (R) (optional)</th><th></th></tr></thead><tbody></tbody></table></div>
+<div id="inputStatus" class="status">Enter inventory movements to begin.</div>
+<div class="actions"><button onclick="calculate()">Calculate inventory & cost of sales</button></div>
+</section>
+
+<section class="panel" id="results" style="display:none">
+<h2>3. Calculation results</h2>
+<div class="grid" id="metrics"></div>
+<div id="workings" class="report"></div>
+<div class="actions no-print"><button class="secondary" onclick="window.print()">Print / Save as PDF</button></div>
+</section>
+<p class="small">Currency: South African rand (R). This is an educational calculation tool, not a complete inventory subledger or IFRS reporting system.</p>
+</main>
+<script>
+const money=n=>'R'+Math.abs(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const qty=n=>Number(n).toLocaleString('en-ZA',{maximumFractionDigits:3});
+function addRow(date='',type='Purchase',units='',cost='',selling=''){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td><input aria-label="Date or sequence" placeholder="e.g. Opening / 1 Jan" value="'+esc(date)+'"></td><td><select aria-label="Movement type"><option>Opening inventory</option><option>Purchase</option><option>Sale</option></select></td><td><input type="number" min="0" step="0.001" aria-label="Units" value="'+units+'"></td><td><input type="number" min="0" step="0.01" aria-label="Cost per unit" value="'+cost+'"></td><td><input type="number" min="0" step="0.01" aria-label="Selling price per unit" value="'+selling+'"></td><td><button class="danger" onclick="this.closest(\'tr\').remove();validateRows()">Remove</button></td>';
+ tr.querySelector('select').value=type;
+ tr.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',validateRows));
+ document.querySelector('#movementTable tbody').appendChild(tr);validateRows();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function readRows(){
+ const out=[];let error='';
+ document.querySelectorAll('#movementTable tbody tr').forEach((tr,i)=>{
+  const x=tr.querySelectorAll('input'),type=tr.querySelector('select').value;
+  const date=x[0].value.trim()||('Movement '+(i+1)),units=Number(x[1].value),cost=x[2].value===''?null:Number(x[2].value),selling=x[3].value===''?null:Number(x[3].value);
+  if(x[1].value===''||!Number.isFinite(units)||units<=0){error='Every movement needs a valid quantity greater than zero.';return;}
+  if(type!=='Sale'&&(cost===null||!Number.isFinite(cost)||cost<0)){error='Opening inventory and purchases need a valid cost per unit.';return;}
+  if(cost!==null&&(!Number.isFinite(cost)||cost<0)){error='Unit costs cannot be negative.';return;}
+  if(selling!==null&&(!Number.isFinite(selling)||selling<0)){error='Selling prices cannot be negative.';return;}
+  out.push({date,type,units,cost,selling,index:i+1});
+ });
+ if(!out.length&&!error)error='Add at least one inventory movement.';
+ if(out.filter(x=>x.type==='Opening inventory').length>1)error='Use only one opening inventory line. Combine opening layers into one weighted cost or enter them as purchases dated before the first sale when using FIFO.';
+ return {rows:out,error};
+}
+function validateRows(){
+ const r=readRows(),el=document.getElementById('inputStatus');
+ if(r.error){el.className='status bad';el.textContent=r.error;}else{el.className='status good';el.textContent=r.rows.length+' movement(s) ready to calculate.';}
+}
+function loadExample(){
+ document.querySelector('#movementTable tbody').innerHTML='';
+ addRow('Opening balance','Opening inventory',100,10,'');
+ addRow('5 Jan','Purchase',60,12,'');
+ addRow('10 Jan','Sale',120,'',20);
+ addRow('18 Jan','Purchase',80,13,'');
+ addRow('25 Jan','Sale',70,'',22);
+ validateRows();
+}
+function clearRows(){document.querySelector('#movementTable tbody').innerHTML='';document.getElementById('results').style.display='none';validateRows();}
+function fifo(movements,periodic){
+ let layers=[],cogs=0,unitsSold=0,details=[];
+ movements.forEach(m=>{
+  if(m.type==='Opening inventory'||m.type==='Purchase'){layers.push({qty:m.units,cost:m.cost,source:m.date});}
+  if(m.type==='Sale'){
+   let need=m.units,amount=0,alloc=[];
+   while(need>1e-8&&layers.length){
+    const layer=layers[0],take=Math.min(need,layer.qty);
+    amount+=take*layer.cost;alloc.push(qty(take)+' @ '+money(layer.cost));layer.qty-=take;need-=take;
+    if(layer.qty<1e-8)layers.shift();
+   }
+   if(need>1e-8)throw new Error('Insufficient inventory at '+m.date+'. Short by '+qty(need)+' unit(s). Check the movement order and quantities.');
+   cogs+=amount;unitsSold+=m.units;details.push({date:m.date,units:m.units,cost:amount,allocation:alloc.join(', ')});
+  }
+ });
+ return {layers,cogs,unitsSold,details};
+}
+function weightedAverage(movements,periodic){
+ let cogs=0,unitsSold=0,details=[],qtyOnHand=0,valueOnHand=0;
+ if(periodic){
+  let totalUnits=0,totalCost=0,totalSales=0;
+  movements.forEach(m=>{if(m.type!=='Sale'){totalUnits+=m.units;totalCost+=m.units*m.cost;}else{totalSales+=m.units;unitsSold+=m.units;}});
+  if(totalSales>totalUnits)throw new Error('Total sales exceed total units available for the period.');
+  const avg=totalUnits?totalCost/totalUnits:0;cogs=totalSales*avg;
+  movements.filter(m=>m.type==='Sale').forEach(m=>details.push({date:m.date,units:m.units,cost:m.units*avg,allocation:qty(m.units)+' @ weighted average '+money(avg)}));
+  qtyOnHand=totalUnits-totalSales;valueOnHand=qtyOnHand*avg;
+  return {cogs,unitsSold,details,qtyOnHand,valueOnHand,avg};
+ }
+ movements.forEach(m=>{
+  if(m.type!=='Sale'){qtyOnHand+=m.units;valueOnHand+=m.units*m.cost;}
+  else{
+   if(m.units>qtyOnHand+1e-8)throw new Error('Insufficient inventory at '+m.date+'. Available: '+qty(qtyOnHand)+' unit(s); sale: '+qty(m.units)+'.');
+   const avg=qtyOnHand?valueOnHand/qtyOnHand:0,amount=m.units*avg;
+   cogs+=amount;unitsSold+=m.units;qtyOnHand-=m.units;valueOnHand-=amount;
+   if(qtyOnHand<1e-8){qtyOnHand=0;valueOnHand=0;}
+   details.push({date:m.date,units:m.units,cost:amount,allocation:qty(m.units)+' @ moving average '+money(avg)});
+  }
+ });
+ return {cogs,unitsSold,details,qtyOnHand,valueOnHand,avg:qtyOnHand?valueOnHand/qtyOnHand:0};
+}
+function calculate(){
+ const {rows,error}=readRows(),status=document.getElementById('inputStatus');
+ if(error){status.className='status bad';status.textContent=error;return;}
+ const method=document.getElementById('method').value,system=document.getElementById('system').value;
+ try{
+  let result;
+  if(method==='fifo')result=fifo(rows,system==='periodic');
+  else result=weightedAverage(rows,system==='periodic');
+  const purchases=rows.filter(m=>m.type!=='Sale').reduce((s,m)=>s+m.units,0);
+  const costAvailable=rows.filter(m=>m.type!=='Sale').reduce((s,m)=>s+m.units*m.cost,0);
+  const sales=rows.filter(m=>m.type==='Sale');
+  const revenue=sales.reduce((s,m)=>s+m.units*(m.selling||0),0);
+  const closingUnits=method==='fifo'?result.layers.reduce((s,l)=>s+l.qty,0):result.qtyOnHand;
+  const closingValue=method==='fifo'?result.layers.reduce((s,l)=>s+l.qty*l.cost,0):result.valueOnHand;
+  const grossProfit=revenue-result.cogs;
+  document.getElementById('metrics').innerHTML=[
+   ['Units available',qty(purchases)],['Units sold',qty(result.unitsSold)],['Closing units',qty(closingUnits)],
+   ['Cost of sales',money(result.cogs)],['Closing inventory',money(closingValue)],['Sales revenue (if entered)',money(revenue)]
+  ].map(a=>'<div class="metric"><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('');
+  let detail='<h3>Cost of sales workings</h3><table><thead><tr><th>Sale movement</th><th>Units sold</th><th>Cost allocation</th><th>Cost of sale</th></tr></thead><tbody>';
+  result.details.forEach(d=>detail+='<tr><td>'+esc(d.date)+'</td><td>'+qty(d.units)+'</td><td>'+esc(d.allocation)+'</td><td class="num">'+money(d.cost)+'</td></tr>');
+  detail+='<tr class="total"><td colspan="3">Total cost of sales</td><td class="num">'+money(result.cogs)+'</td></tr></tbody></table>';
+  if(method==='fifo'){
+   detail+='<h3>Closing inventory layers (FIFO)</h3><table><thead><tr><th>Remaining layer source</th><th>Units remaining</th><th>Unit cost</th><th>Layer value</th></tr></thead><tbody>';
+   result.layers.forEach(l=>detail+='<tr><td>'+esc(l.source)+'</td><td>'+qty(l.qty)+'</td><td class="num">'+money(l.cost)+'</td><td class="num">'+money(l.qty*l.cost)+'</td></tr>');
+   detail+='<tr class="total"><td colspan="3">Closing inventory</td><td class="num">'+money(closingValue)+'</td></tr></tbody></table>';
+  }else{
+   detail+='<h3>Weighted average summary</h3><p>Closing weighted average cost per unit: <strong>'+money(closingUnits?closingValue/closingUnits:result.avg)+'</strong>. ';
+   detail+=(system==='periodic'?'Periodic weighted average is calculated using total cost of goods available divided by total units available.':'Moving weighted average is recalculated after each purchase; sales use the average immediately before that sale.')+'</p>';
+  }
+  detail+='<h3>Inventory reconciliation</h3><table><tbody><tr><td>Cost of goods available</td><td class="num">'+money(costAvailable)+'</td></tr><tr><td>Less: Cost of sales</td><td class="num">('+money(result.cogs)+')</td></tr><tr class="total"><td>Closing inventory</td><td class="num">'+money(closingValue)+'</td></tr></tbody></table>';
+  if(sales.some(s=>s.selling!==null))detail+='<h3>Gross profit calculation (only where selling prices were supplied)</h3><table><tbody><tr><td>Sales revenue</td><td class="num">'+money(revenue)+'</td></tr><tr><td>Less: Cost of sales</td><td class="num">('+money(result.cogs)+')</td></tr><tr class="total"><td>Gross profit / (loss)</td><td class="num">'+money(grossProfit)+'</td></tr></tbody></table>';
+  detail+='<p class="small">Method: '+(method==='fifo'?'FIFO':'Weighted average cost')+' | System: '+(system==='periodic'?'Periodic':'Perpetual')+'. Calculations use the order of rows entered.</p>';
+  document.getElementById('workings').innerHTML=detail;document.getElementById('results').style.display='block';
+  status.className='status good';status.textContent='Calculation completed. Review the workings and assumptions below.';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){status.className='status bad';status.textContent=e.message;}
+}
+document.getElementById('method').addEventListener('change',()=>{document.getElementById('methodHelp').textContent=document.getElementById('method').value==='fifo'?'FIFO assumes the earliest inventory costs are assigned to the earliest units sold.':'Weighted average assigns a blended cost per unit. Under perpetual inventory, the average is recalculated after each purchase.';});
+loadExample();
+</script>
+</body></html>

@@ -97,6 +97,19 @@ function loadExample(){
 function clearRows(){document.querySelector('#movementTable tbody').innerHTML='';document.getElementById('results').style.display='none';validateRows();}
 function fifo(movements,periodic){
  let layers=[],cogs=0,unitsSold=0,details=[];
+ if(periodic){
+  movements.forEach(m=>{if(m.type==='Opening inventory'||m.type==='Purchase')layers.push({qty:m.units,cost:m.cost,source:m.date});else unitsSold+=m.units;});
+  let need=unitsSold,alloc=[];
+  const available=layers.reduce((s,l)=>s+l.qty,0);
+  if(need>available+1e-8)throw new Error('Total sales exceed inventory available for the period. Short by '+qty(need-available)+' unit(s).');
+  while(need>1e-8&&layers.length){
+   const layer=layers[0],take=Math.min(need,layer.qty);
+   cogs+=take*layer.cost;alloc.push(qty(take)+' @ '+money(layer.cost)+' ('+layer.source+')');layer.qty-=take;need-=take;
+   if(layer.qty<1e-8)layers.shift();
+  }
+  details.push({date:'Period total',units:unitsSold,cost:cogs,allocation:alloc.join(', ')});
+  return {layers,cogs,unitsSold,details};
+ }
  movements.forEach(m=>{
   if(m.type==='Opening inventory'||m.type==='Purchase'){layers.push({qty:m.units,cost:m.cost,source:m.date});}
   if(m.type==='Sale'){

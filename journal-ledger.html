@@ -163,7 +163,9 @@ function postEntries(){
  if(status.className.includes('bad')&&status.textContent.startsWith('The account'))return;
  const list=Object.values(accounts).sort((a,b)=>a.name.localeCompare(b.name));
  list.forEach(a=>a.balance=(a.type==='Asset'||a.type==='Expense'?1:-1)*(a.debit-a.credit));
- const debitTB=list.reduce((s,a)=>s+Math.max(a.balance,0),0),creditTB=list.reduce((s,a)=>s+Math.max(-a.balance,0),0);
+ const isDebitNormal=a=>a.type==='Asset'||a.type==='Expense';
+ const debitTB=list.reduce((s,a)=>s+(isDebitNormal(a)?Math.max(a.balance,0):Math.max(-a.balance,0)),0);
+ const creditTB=list.reduce((s,a)=>s+(isDebitNormal(a)?Math.max(-a.balance,0):Math.max(a.balance,0)),0);
  const allD=data.lines.reduce((s,l)=>s+l.debit,0),allC=data.lines.reduce((s,l)=>s+l.credit,0);
  status.className='status good';status.textContent='Successfully posted '+checks.groups.length+' balanced journal(s) across '+list.length+' ledger account(s).';
  document.getElementById('ledgerArea').style.display='block';
@@ -177,16 +179,16 @@ function postEntries(){
 function renderLedger(accounts){
  let html='<h3>General ledger accounts</h3><p class="small">Debit and credit totals are shown for each account. Closing balances follow the normal balance for the selected account type.</p>';
  accounts.forEach(a=>{
-  const normal=a.type==='Asset'||a.type==='Expense'?'Debit':'Credit';
+  const debitNormal=a.type==='Asset'||a.type==='Expense',normal=debitNormal?'Debit':'Credit',closingSide=a.balance>=0?normal:(normal==='Debit'?'Credit':'Debit');
   html+='<h3>'+escapeHtml(a.name)+' <span class="small">('+a.type+')</span></h3><table><thead><tr><th>Journal ref.</th><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th></tr></thead><tbody>';
   a.entries.forEach(e=>html+='<tr><td>'+escapeHtml(e.ref)+'</td><td>'+escapeHtml(e.date||'—')+'</td><td>'+escapeHtml(e.description||'—')+'</td><td class="num">'+(e.debit?money(e.debit):'—')+'</td><td class="num">'+(e.credit?money(e.credit):'—')+'</td></tr>');
-  html+='<tr class="total"><td colspan="3">Account totals</td><td>'+money(a.debit)+'</td><td>'+money(a.credit)+'</td></tr><tr><td colspan="3">Closing balance ('+normal+')</td><td colspan="2">'+money(Math.abs(a.balance))+' '+normal+'</td></tr></tbody></table>';
+  html+='<tr class="total"><td colspan="3">Account totals</td><td>'+money(a.debit)+'</td><td>'+money(a.credit)+'</td></tr><tr><td colspan="3">Closing balance</td><td colspan="2">'+money(Math.abs(a.balance))+' '+closingSide+'</td></tr></tbody></table>';
  });
  document.getElementById('ledger').innerHTML=html;
 }
 function renderTrialBalance(accounts,d,c){
  let html='<h3>Trial balance</h3><p class="small">Balances are classified by normal balance: assets and expenses normally carry debit balances; liabilities, equity and income normally carry credit balances.</p><table><thead><tr><th>Account</th><th>Type</th><th>Debit (R)</th><th>Credit (R)</th></tr></thead><tbody>';
- accounts.forEach(a=>html+='<tr><td>'+escapeHtml(a.name)+'</td><td>'+a.type+'</td><td class="num">'+(a.balance>0?money(a.balance):'—')+'</td><td class="num">'+(a.balance<0?money(-a.balance):'—')+'</td></tr>');
+ accounts.forEach(a=>{const debitNormal=a.type==='Asset'||a.type==='Expense',debit=debitNormal?Math.max(a.balance,0):Math.max(-a.balance,0),credit=debitNormal?Math.max(-a.balance,0):Math.max(a.balance,0);html+='<tr><td>'+escapeHtml(a.name)+'</td><td>'+a.type+'</td><td class="num">'+(debit>0?money(debit):'—')+'</td><td class="num">'+(credit>0?money(credit):'—')+'</td></tr>';});
  html+='<tr class="total"><td colspan="2">Totals</td><td class="num">'+money(d)+'</td><td class="num">'+money(c)+'</td></tr></tbody></table>';
  html+='<div class="status '+(Math.abs(d-c)<0.005?'good':'bad')+'">'+(Math.abs(d-c)<0.005?'Trial balance balances.':'Trial balance difference: '+money(Math.abs(d-c)))+'</div>';
  document.getElementById('trial').innerHTML=html;
